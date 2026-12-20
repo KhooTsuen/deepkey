@@ -116,8 +116,6 @@ object KeyboardStrings {
     fun clipboardToastAlreadyFavorited(chinese: Boolean): String = if (chinese) "已在收藏中" else "Already in favorites"
     fun clipboardToastFavoritesFull(chinese: Boolean, maxFavorites: Int): String =
         if (chinese) "最多收藏 $maxFavorites 条" else "Up to $maxFavorites items can be favorited"
-    fun clipboardToastRemovedFavorite(chinese: Boolean): String =
-        if (chinese) "已移出收藏" else "Removed from favorites"
 
     // Rime initialization error toasts (always Chinese mode)
     fun rimeNoSpace(requiredMb: Int): String =

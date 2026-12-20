@@ -373,7 +373,7 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
         if (items.isEmpty()) {
             val centerX = offsetX + metrics.gridLeftPx + metrics.gridWidthPx / 2f
             val centerY = metrics.gridTopPx + metrics.gridHeightPx / 2f
-            val iconHeight = spec.starSizePt * 3.2f * metrics.scale
+            val iconHeight = spec.emptyStateIconSizePt * 3.2f * metrics.scale
             drawSymbol(
                 canvas = canvas,
                 context = context,
@@ -396,7 +396,6 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
             )
             return
         }
-        val isFavorites = tab == ClipboardTab.FAVORITES
         val shadowAlpha = Color.alpha(theme.shadow)
         val cardW = layout.cardWidthPx
         val cardH = layout.cardHeightPx
@@ -551,7 +550,7 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
             .setEllipsize(TextUtils.TruncateAt.END)
             .setIncludePad(false)
             .build()
-        if (cache != null && index in cache.indices) cache[index] = built
+        if (index in cache.indices) cache[index] = built
         return built
     }
 
@@ -568,7 +567,6 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
         val text = layout.displayText(tab, index)
         if (text.isEmpty()) return
         val padding = spec.cardTextPaddingPt * metrics.scale
-        val badgeReserve = 0f
         val available = bounds.width() - padding * 2f
         if (available <= 0f) return
 
@@ -587,7 +585,7 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
         val totalHeight = textLayout.height + metaHeight
         val contentTop = bounds.centerY() - totalHeight / 2f
         val contentLeft = bounds.left + padding
-        val contentRight = bounds.right - padding - badgeReserve
+        val contentRight = bounds.right - padding
 
         canvas.save()
         canvas.clipRect(contentLeft, bounds.top, contentRight, bounds.bottom)

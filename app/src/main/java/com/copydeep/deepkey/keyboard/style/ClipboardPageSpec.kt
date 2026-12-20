@@ -1,8 +1,7 @@
 package com.copydeep.deepkey.keyboard.style
 
 /**
- * Single source of truth for clipboard-page card spacing, padding, favorite
- * star badge, bottom tab spacing, and full-text viewer insets (expressed in
+ * Single source of truth for clipboard-page card spacing, padding, bottom tab spacing, and full-text viewer insets (expressed in
  * emoji-page reference points, matching `EmojiPageMetrics.scale`). Card
  * squircle corners and 1pt bottom shadow are inherited directly from
  * `KeyAppearanceMetrics.cap` so clipboard cards stay locked to main-keyboard
@@ -19,18 +18,8 @@ data class ClipboardPageSpec(
     val maxCardInsetYRatio: Float = 0.12f,
     /** Horizontal text padding inside each clipboard card. */
     val cardTextPaddingPt: Float = 12f,
-    /** Right-side width reserved for the top-right star badge on favorite cards. */
-    val starReservePt: Float = 22f,
-    /** Star badge center inset from card top-right corner. */
-    val starInsetPt: Float = 12f,
-    /** Star badge outer size. */
-    val starSizePt: Float = 10.5f,
-    /** Radial hit target around the top-right star badge. */
-    val starHitRadiusPt: Float = 18f,
-    /** Star badge stroke width. */
-    val starStrokePt: Float = 1.1f,
-    /** Star badge alpha on favorite cards (0..255). */
-    val favoriteStarAlpha: Int = 210,
+    /** Empty-state illustration icon height on the clipboard page. */
+    val emptyStateIconSizePt: Float = 10.5f,
     /** Destructive outline ring drawn around card(s) pending delete confirmation. */
     val deleteRingStrokePt: Float = 1.25f,
     val deleteRingAlpha: Int = 185,

@@ -281,7 +281,10 @@ class SuggestionCoordinator private constructor(
                 // list so a correction such as woziang -> 我想 is visible on
                 // the first page instead of being hidden behind the chevron.
                 view.setChineseCandidates(
-                    corrections + composingCandidates,
+                    ChineseCandidateOrdering.effectiveCorrections(
+                        corrections,
+                        composingCandidates,
+                    ) + composingCandidates,
                     secondaryEnglish,
                 )
             } else if (profile.showsChinesePredictions && view.showsChinesePredictions()) {

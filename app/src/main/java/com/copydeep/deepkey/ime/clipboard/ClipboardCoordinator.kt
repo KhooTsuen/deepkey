@@ -240,13 +240,6 @@ internal class ClipboardCoordinator(
         }
     }
 
-    fun removeFavorite(text: String) {
-        if (store.deleteFavorite(text)) {
-            syncEntriesToView()
-            showToast { KeyboardStrings.clipboardToastRemovedFavorite(it) }
-        }
-    }
-
     fun addFavorite(text: String) {
         val result = store.addFavorite(text)
         if (result == FavoriteAddResult.ADDED) syncEntriesToView()

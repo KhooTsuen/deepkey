@@ -117,24 +117,6 @@ class ClipboardPageLayout(
         )
     }
 
-    /** Favorite-star hit target on the top-right corner of a card, or -1. */
-    fun starIndexAt(tab: ClipboardTab, x: Float, y: Float): Int {
-        // Card stars were removed in favor of long-press hold-and-slide menus.
-        return -1
-        @Suppress("UNREACHABLE_CODE")
-        val radius = spec.starHitRadiusPt * metrics.scale
-        if (radius <= 0f) return -1
-        for (index in itemsFor(tab).indices) {
-            val bounds = cellBounds(tab, index) ?: continue
-            val cx = bounds.right - spec.starInsetPt * metrics.scale
-            val cy = bounds.top + spec.starInsetPt * metrics.scale
-            val dx = x - cx
-            val dy = y - cy
-            if (dx * dx + dy * dy <= radius * radius) return index
-        }
-        return -1
-    }
-
     /** Full-grid card bounds used by the read-only full-text viewer. */
     fun viewerCardBounds(): CellBounds = CellBounds(
         left = cardsLeftPx,

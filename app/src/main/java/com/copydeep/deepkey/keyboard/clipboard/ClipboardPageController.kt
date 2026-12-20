@@ -37,9 +37,6 @@ internal class ClipboardPageController(private val view: KeyboardView) {
     private var dragOriginX = 0f
     private var startedOnReturn = false
     private var startedOnClear = false
-    private var startedOnStar = false
-    private var starDownIndex = -1
-    private var starPressed = false
     private var isTabDragging = false
     private var downIndex = -1
     private var isPageDragging = false
@@ -216,15 +213,7 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         startedOnClear = !startedOnReturn && clearEnabled && pageMetrics.hitClearControl(x, y)
         returnPressed = startedOnReturn
         clearPressed = startedOnClear
-        val hitStar = if (startedOnReturn || startedOnClear) {
-            -1
-        } else {
-            currentLayout?.starIndexAt(activeTab, x, y) ?: -1
-        }
-        startedOnStar = hitStar >= 0
-        starDownIndex = hitStar
-        starPressed = startedOnStar
-        val hitTab = if (startedOnReturn || startedOnClear || startedOnStar) {
+        val hitTab = if (startedOnReturn || startedOnClear) {
             -1
         } else {
             currentLayout?.tabIndexAt(x, y) ?: -1
@@ -240,14 +229,6 @@ internal class ClipboardPageController(private val view: KeyboardView) {
                 dragOffsetPx = 0f
             }
             view.feedback(FeedbackEvent.SELECTION_TICK)
-            recyclePageTracker()
-            view.invalidate()
-            return
-        }
-        if (startedOnStar) {
-            downIndex = -1
-            pressedIndex = -1
-            view.feedback(FeedbackEvent.HAPTIC_TAP)
             recyclePageTracker()
             view.invalidate()
             return
@@ -292,14 +273,6 @@ internal class ClipboardPageController(private val view: KeyboardView) {
                 dragOffsetPx = 0f
                 pressedIndex = -1
                 view.feedback(FeedbackEvent.SELECTION_TICK)
-                view.invalidate()
-            }
-            return
-        }
-        if (startedOnStar) {
-            val currentLayout = layout ?: return
-            if (starPressed && currentLayout.starIndexAt(activeTab, x, y) != starDownIndex) {
-                starPressed = false
                 view.invalidate()
             }
             return
@@ -379,8 +352,6 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         val wasReturnPressed = returnPressed
         val wasClear = startedOnClear
         val wasClearPressed = clearPressed
-        val wasStar = startedOnStar
-        val wasStarPressed = starPressed
         val wasTabDragging = isTabDragging
         val wasDragging = isPageDragging
         val wasVerticalDrag = verticalDrag
@@ -389,7 +360,7 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         val vx = if (wasDragging) computePageVelocityX(id) else 0f
 
         longPressTimer.cancel()
-        val shouldTapCommit = !wasReturn && !wasClear && !wasStar && !wasTabDragging && !wasDragging &&
+        val shouldTapCommit = !wasReturn && !wasClear && !wasTabDragging && !wasDragging &&
             !wasVerticalDrag && commitIndex >= 0
         val currentLayout = layout
         val tappedEntry = if (shouldTapCommit &&
@@ -409,20 +380,6 @@ internal class ClipboardPageController(private val view: KeyboardView) {
 
         val pageMetrics = view.metrics.emojiPage
         when {
-            wasStar -> {
-                val current = layout
-                if (wasStarPressed && current != null &&
-                    current.starIndexAt(activeTab, x, y) == starDownIndex
-                ) {
-                    current.itemsFor(activeTab).getOrNull(starDownIndex)?.let { text ->
-                        if (activeTab == ClipboardTab.FAVORITES) {
-                            view.listener?.onClipboardUnfavorite(text)
-                        } else {
-                            view.listener?.onClipboardFavorite(text)
-                        }
-                    }
-                }
-            }
             wasReturn -> if (wasReturnPressed && pageMetrics.hitReturnControl(x, y)) {
                 view.closeClipboardPage()
             }
@@ -444,9 +401,6 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         pointerId = -1
         startedOnReturn = false
         startedOnClear = false
-        startedOnStar = false
-        starDownIndex = -1
-        starPressed = false
         returnPressed = false
         clearPressed = false
         isTabDragging = false

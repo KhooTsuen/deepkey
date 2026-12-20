@@ -1508,10 +1508,6 @@ class DeepKeyService : InputMethodService(), KeyboardView.Listener {
         clipboard.addFavorite(text)
     }
 
-    override fun onClipboardUnfavorite(text: String) {
-        clipboard.removeFavorite(text)
-    }
-
     override fun onClipboardMoveFavorite(text: String, delta: Int) {
         clipboard.moveFavorite(text, delta)
     }
@@ -1620,35 +1616,44 @@ class DeepKeyService : InputMethodService(), KeyboardView.Listener {
         // They replace the current pinyin composition instead of selecting a
         // Chinese candidate.
         val composing = inputSession?.chineseComposing
-        val primaryCount = composing?.candidates?.size ?: 0
-        val correctionCount = chineseWordCorrections.size
-        val primaryAndCorrectionCount = correctionCount + primaryCount
-        if (correctionCount > 0 && index < correctionCount) {
-            val word = chineseWordCorrections[index]
-            if (chineseInput.commitReplacement(word, appendSpace = false)) {
-                wordCorrectionRaw = null
-                wordCorrectionWords = emptyList()
-                pendingWordCorrectionRaw = null
-                chineseWordCorrections = emptyList()
-                suggestions.refresh()
+        val primaryCandidates = composing?.candidates.orEmpty()
+        val corrections = ChineseCandidateOrdering.effectiveCorrections(
+            chineseWordCorrections,
+            primaryCandidates,
+        )
+        when (val selection = ChineseCandidateOrdering.selectionAt(
+            index,
+            correctionCount = corrections.size,
+            primaryCount = primaryCandidates.size,
+        )) {
+            is ChineseCandidateOrdering.Selection.Correction -> {
+                val word = corrections[selection.index]
+                if (chineseInput.commitReplacement(word, appendSpace = false)) {
+                    wordCorrectionRaw = null
+                    wordCorrectionWords = emptyList()
+                    pendingWordCorrectionRaw = null
+                    chineseWordCorrections = emptyList()
+                    suggestions.refresh()
+                }
             }
-            return
-        }
-        if (composing != null && index >= primaryAndCorrectionCount) {
-            val word = chineseSecondaryEnglish.getOrNull(index - primaryAndCorrectionCount) ?: return
-            if (chineseInput.commitEnglishReplacement(word)) {
+            is ChineseCandidateOrdering.Selection.English -> {
+                val word = chineseSecondaryEnglish.getOrNull(selection.index) ?: return
+                if (chineseInput.commitEnglishReplacement(word)) {
+                    chineseSecondaryEnglish = emptyList()
+                    suggestions.refresh()
+                }
+            }
+            is ChineseCandidateOrdering.Selection.Primary -> {
                 chineseSecondaryEnglish = emptyList()
+                // Clear editor-observed composing flag before prefix commit so
+                // any transient candidatesStart = -1 callback on non-batching
+                // editors cannot wipe the remaining composition.
+                composingSpan.reset()
+                if (!chineseInput.selectCandidate(selection.index)) return
                 suggestions.refresh()
             }
-            return
+            ChineseCandidateOrdering.Selection.None -> return
         }
-        chineseSecondaryEnglish = emptyList()
-        // Clear editor-observed composing flag before prefix commit so any
-        // transient candidatesStart = -1 callback on non-batching editors
-        // cannot wipe the remaining composition.
-        composingSpan.reset()
-        if (!chineseInput.selectCandidate(index - correctionCount)) return
-        suggestions.refresh()
     }
 
     override fun onChinesePredictionSelected(text: String) {

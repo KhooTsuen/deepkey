@@ -117,8 +117,6 @@ class KeyboardView @JvmOverloads constructor(
         fun onClipboardDelete(tab: ClipboardTab, text: String) {}
         /** Copies one recent record into the independent Favorites page. */
         fun onClipboardFavorite(text: String) {}
-        /** Removes [text] from favorites when the filled star is tapped. */
-        fun onClipboardUnfavorite(text: String) {}
         /** Moves one favorite record earlier (`delta < 0`) or later (`delta > 0`). */
         fun onClipboardMoveFavorite(text: String, delta: Int) {}
         /** Chinese symbols-page kaomoji key. */
