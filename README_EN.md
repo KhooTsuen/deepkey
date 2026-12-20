@@ -1,3 +1,7 @@
+> [!NOTE]
+> This is the personal enhanced fork `KhooTsuen/deepkey`, evolving from upstream `CopyDeep/deepkey` v1.3.2. The upstream project deliberately stays minimal, fully offline, under roughly 30 MB, and focused on the core typing experience. This fork includes larger offline dictionaries, Emoji/clipboard work, and additional input aids; it is not an official upstream release and is not intended to be merged into upstream as-is.
+> The upstream author's notes on project scope, PR granularity, and the upcoming v1.4.0 modular architecture are in [PR #5](https://github.com/CopyDeep/deepkey/pull/5). Any future upstream contribution should be a single focused change or an independent `KeyboardPack`.
+
 # DeepKey
 
 <p align="center">

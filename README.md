@@ -1,3 +1,7 @@
+> [!NOTE]
+> 这是 `KhooTsuen/deepkey` 的个人增强分支，基于上游 `CopyDeep/deepkey` v1.3.2 继续演进。上游项目坚持“极简、完全离线、克制包体（约 30 MB 以内）、聚焦核心输入体验”；本分支包含更完整的离线词库、Emoji/剪贴板与更多输入辅助能力，定位与上游不同，不代表上游官方版本，也不建议直接并入上游主线。
+> 上游作者关于项目边界、PR 粒度和 v1.4.0 模块架构的说明见 [PR #5](https://github.com/CopyDeep/deepkey/pull/5)。后续若向上游提交，应以单一聚焦改进或独立 `KeyboardPack` 的形式进行。
+
 # DeepKey
 
 <p align="center">
