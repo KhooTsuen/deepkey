@@ -12,6 +12,7 @@ import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.copydeep.deepkey.ime.KeyboardSettingsStore
+import com.copydeep.deepkey.keyboard.style.ChineseLayout
 import com.copydeep.deepkey.keyboard.style.KeyboardEnvironment
 import com.copydeep.deepkey.keyboard.style.KeyboardSettings
 import com.copydeep.deepkey.keyboard.style.LandscapeStyle
@@ -24,8 +25,8 @@ import com.copydeep.deepkey.ui.chrome.IosScreenChrome
 import kotlin.math.roundToInt
 
 /**
- * Secondary screen for keyboard settings (interaction toggles, portrait and
- * landscape bottom spacing, and key/candidate font sizes).
+ * Secondary screen for keyboard settings (Chinese keyboard style, interaction
+ * toggles, portrait and landscape bottom spacing, and key/candidate font sizes).
  */
 class KeyboardSettingsActivity : AppLocaleActivity() {
 
@@ -318,6 +319,53 @@ class KeyboardSettingsActivity : AppLocaleActivity() {
                         },
                         onClick = { _, sync ->
                             settingsStore.saveMixedPredictionLanguages(languages)
+                            val updated = settingsStore.load()
+                            syncSettingsUi()
+                            refreshResetAllState(updated)
+                            sync()
+                        },
+                    )
+                },
+            )
+        }
+
+        val chineseLayoutRow = findViewById<View>(R.id.setting_chinese_layout_row)
+        val chineseLayoutValue = findViewById<TextView>(R.id.setting_chinese_layout_value)
+        val chineseLayoutLabel = { layout: ChineseLayout? ->
+            getString(
+                when (layout) {
+                    ChineseLayout.QWERTY -> R.string.setting_chinese_layout_value_qwerty
+                    ChineseLayout.T9 -> R.string.setting_chinese_layout_value_t9
+                    null -> R.string.setting_chinese_layout_value_off
+                },
+            )
+        }
+        settingsSyncs += { chineseLayoutValue.text = chineseLayoutLabel(it.chineseLayout) }
+        chineseLayoutRow.setOnClickListener {
+            val choices = listOf(
+                Triple(
+                    R.string.setting_chinese_layout_qwerty_title,
+                    R.string.setting_chinese_layout_qwerty_sub,
+                    ChineseLayout.QWERTY,
+                ),
+                Triple(
+                    R.string.setting_chinese_layout_t9_title,
+                    R.string.setting_chinese_layout_t9_sub,
+                    ChineseLayout.T9,
+                ),
+            )
+            IosOptionSheetDialog.show(
+                activity = this,
+                titleRes = R.string.setting_chinese_layout_title,
+                subtitleRes = R.string.setting_chinese_layout_dialog_sub,
+                mode = IosOptionSheetDialog.SelectionMode.SINGLE,
+                options = choices.map { (titleRes, subtitleRes, layout) ->
+                    IosOptionSheetDialog.OptionSpec(
+                        titleRes = titleRes,
+                        subtitleRes = subtitleRes,
+                        isChecked = { settingsStore.load().chineseLayout == layout },
+                        onClick = { _, sync ->
+                            settingsStore.saveChineseLayout(layout)
                             val updated = settingsStore.load()
                             syncSettingsUi()
                             refreshResetAllState(updated)

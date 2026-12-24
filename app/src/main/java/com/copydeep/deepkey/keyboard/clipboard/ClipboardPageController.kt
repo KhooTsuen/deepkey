@@ -209,8 +209,8 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         val pageMetrics = view.metrics.emojiPage
         val currentLayout = layout
         val clearEnabled = currentLayout?.hasItems(activeTab) == true
-        startedOnReturn = pageMetrics.hitReturnControl(x, y)
-        startedOnClear = !startedOnReturn && clearEnabled && pageMetrics.hitClearControl(x, y)
+        startedOnReturn = pageMetrics.hitClipboardReturnControl(x, y)
+        startedOnClear = !startedOnReturn && clearEnabled && pageMetrics.hitClipboardClearControl(x, y)
         returnPressed = startedOnReturn
         clearPressed = startedOnClear
         val hitTab = if (startedOnReturn || startedOnClear) {
@@ -279,14 +279,14 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         }
         if (startedOnReturn) {
             // Sliding off a bottom-bar action cancels that touch permanently.
-            if (returnPressed && !pageMetrics.hitReturnControl(x, y)) {
+            if (returnPressed && !pageMetrics.hitClipboardReturnControl(x, y)) {
                 returnPressed = false
                 view.invalidate()
             }
             return
         }
         if (startedOnClear) {
-            if (clearPressed && !pageMetrics.hitClearControl(x, y)) {
+            if (clearPressed && !pageMetrics.hitClipboardClearControl(x, y)) {
                 clearPressed = false
                 view.invalidate()
             }
@@ -380,11 +380,11 @@ internal class ClipboardPageController(private val view: KeyboardView) {
 
         val pageMetrics = view.metrics.emojiPage
         when {
-            wasReturn -> if (wasReturnPressed && pageMetrics.hitReturnControl(x, y)) {
+            wasReturn -> if (wasReturnPressed && pageMetrics.hitClipboardReturnControl(x, y)) {
                 view.closeClipboardPage()
             }
             wasClear -> if (wasClearPressed &&
-                pageMetrics.hitClearControl(x, y) &&
+                pageMetrics.hitClipboardClearControl(x, y) &&
                 currentLayout?.hasItems(activeTab) == true
             ) {
                 confirm.open(ClipboardConfirm.ClearTab(activeTab))

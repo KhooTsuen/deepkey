@@ -1,5 +1,6 @@
 package com.copydeep.deepkey.keyboard.t9
 
+import com.copydeep.deepkey.keyboard.BottomBarButtons
 import com.copydeep.deepkey.keyboard.KeyboardMetrics
 import com.copydeep.deepkey.keyboard.style.AdaptivePolicy
 import com.copydeep.deepkey.keyboard.style.KeyboardEnvironment
@@ -21,17 +22,20 @@ class T9MetricsTest {
             displayWidthPx = 1272,
             displayHeightPx = 2800,
         )
-        val m = T9Metrics.computePortrait(env, suggestionBarVisible = true)
+        val qwerty = KeyboardMetrics.compute(env, suggestionBarVisible = true)
+        val m = T9Metrics.computePortrait(env, suggestionBarVisible = true, qwertyMetrics = qwerty)
         val expectedScale = 1272f / T9Metrics.REFERENCE_WIDTH_PT
 
         val expectedScaleY = expectedScale * T9Metrics.PORTRAIT_KEY_SCALE
         assertEquals(expectedScale, m.scaleX, 0.001f)
         assertEquals(expectedScaleY, m.scaleY, 0.001f)
         assertEquals(32f * expectedScaleY, m.pinyinBarHeightPx, 0.01f)
-        assertEquals(51f * expectedScaleY, m.candidateBarHeightPx, 0.01f)
+        assertEquals(qwerty.suggestionBarHeightPx, m.candidateBarHeightPx, 0.01f)
+        assertEquals(44f * expectedScaleY, m.candidateBarHeightPx, 0.01f)
         assertEquals(217f * expectedScaleY, m.keyAreaHeightPx, 0.01f)
-        assertEquals(78f * expectedScaleY, m.bottomAreaHeightPx, 0.01f)
-        assertEquals(378f * expectedScaleY, m.totalHeightPx.toFloat(), 1.0f)
+        assertEquals(qwerty.bottomAreaHeightPx, m.bottomAreaHeightPx, 0.01f)
+        assertEquals(44f * expectedScaleY, m.bottomAreaHeightPx, 0.01f)
+        assertEquals(337f * expectedScaleY, m.totalHeightPx.toFloat(), 1.0f)
         assertEquals(m.pinyinBarHeightPx, m.candidateBarTopPx, 0.001f)
         assertEquals(m.pinyinBarHeightPx + m.candidateBarHeightPx, m.keyAreaTopPx, 0.001f)
         assertEquals(m.keyAreaHeightPx / T9Metrics.EXPANDED_PANEL_ROWS, m.expandedPanelRowHeightPx, 0.01f)
@@ -48,10 +52,10 @@ class T9MetricsTest {
         )
         val m = T9Metrics.computePortrait(env, suggestionBarVisible = true)
         assertTrue(
-            "total height ${m.totalHeightPx} should stay within 42% cap",
+            "total height ${m.totalHeightPx} should stay within 44% cap",
             m.totalHeightPx <= (1920f * T9Metrics.MAX_PORTRAIT_T9_HEIGHT_RATIO + 2f),
         )
-        assertTrue(m.scaleY < m.scaleX)
+        assertTrue(m.scaleY < T9Metrics.PORTRAIT_KEY_SCALE * m.scaleX)
     }
 
     @Test
@@ -245,5 +249,50 @@ class T9MetricsTest {
         )
         assertEquals(t9At30.keyHeightPx, t9At40.keyHeightPx, 0.01f)
         assertEquals(t9At30.totalHeightPx, t9At40.totalHeightPx)
+    }
+
+    @Test
+    fun candidateBarAndBottomControlsMatchQwertyGeometry() {
+        val env = KeyboardEnvironment.synthetic(
+            windowWidthPx = 1272,
+            density = 3.5f,
+            displayWidthPx = 1272,
+            displayHeightPx = 2800,
+        )
+        val qwerty = KeyboardMetrics.compute(env, suggestionBarVisible = true)
+        val t9 = T9Metrics.computePortrait(env, suggestionBarVisible = true, qwertyMetrics = qwerty)
+
+        // Candidate strip height and bottom band are identical to QWERTY.
+        assertEquals(qwerty.suggestionBarHeightPx, t9.candidateBarHeightPx, 0.01f)
+        assertEquals(qwerty.bottomAreaHeightPx, t9.bottomAreaHeightPx, 0.01f)
+
+        // Bottom corner controls share the same x positions, size scale, and
+        // distance from the bottom edge as the QWERTY keyboard.
+        val qFrame = BottomBarButtons.geometry(qwerty)
+        val t9Frame = BottomBarButtons.geometry(t9, qwerty)
+        assertTrue(t9Frame.isVisible())
+        assertEquals(
+            qFrame.centerX(BottomBarButtons.HIDE_KEYBOARD),
+            t9Frame.centerX(BottomBarButtons.HIDE_KEYBOARD),
+            0.01f,
+        )
+        assertEquals(
+            qFrame.centerX(BottomBarButtons.CLIPBOARD),
+            t9Frame.centerX(BottomBarButtons.CLIPBOARD),
+            0.01f,
+        )
+        assertEquals(
+            qwerty.totalHeightPx - qFrame.centerY(),
+            t9.totalHeightPx - t9Frame.centerY(),
+            0.5f,
+        )
+        assertEquals(
+            BottomBarButtons.HIDE_KEYBOARD,
+            t9Frame.buttonAt(t9Frame.centerX(BottomBarButtons.HIDE_KEYBOARD), t9Frame.centerY()),
+        )
+        assertEquals(
+            BottomBarButtons.CLIPBOARD,
+            t9Frame.buttonAt(t9Frame.centerX(BottomBarButtons.CLIPBOARD), t9Frame.centerY()),
+        )
     }
 }

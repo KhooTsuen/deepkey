@@ -331,8 +331,7 @@ internal class KeyboardTouchHost(
                     return true
                 }
                 if (event.actionMasked == MotionEvent.ACTION_DOWN) {
-                    val hit = BottomBarButtons.buttonAt(
-                        view.metrics,
+                    val hit = view.bottomBarGeometry.buttonAt(
                         event.getX(0),
                         event.getY(0),
                     )
@@ -486,8 +485,7 @@ internal class KeyboardTouchHost(
             MotionEvent.ACTION_MOVE -> {
                 val index = event.findPointerIndex(bottomBarPointerId)
                 if (index >= 0) {
-                    val hit = BottomBarButtons.buttonAt(
-                        view.metrics,
+                    val hit = view.bottomBarGeometry.buttonAt(
                         event.getX(index),
                         event.getY(index),
                     )

@@ -204,8 +204,8 @@ class GesturePolicyTest {
             ),
         )
 
-        // Accent bar: portrait 1.12 * keyHeight (~50.4pt past key.bottom < rowPitch 56pt),
-        // landscape 0.95 * keyHeight (~31.0pt past key.bottom < rowPitch 40pt).
+        // Accent bar: portrait 1.12 * keyHeight (51.7pt from top < compact rowPitch 53.9pt),
+        // landscape 0.95 * keyHeight (29.3pt from top < compact rowPitch 35.8pt).
         val pAccent = tuning.accentCancel.resolve(
             landscape = false,
             keyWidthPx = 109f,

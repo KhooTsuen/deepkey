@@ -187,28 +187,32 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
             return
         }
 
-        drawSymbol(
-            canvas = canvas,
-            context = context,
-            name = "chevron.left",
-            centerX = metrics.returnCenterXPx,
-            centerY = metrics.controlCenterYPx,
-            maxWidthPx = metrics.returnIconWidthPx,
-            maxHeightPx = metrics.returnIconHeightPx,
-            color = if (state.returnPressed) theme.text else theme.emojiIcon,
-            alpha = 255,
-        )
-        drawTabs(canvas, context, metrics, theme, layout, activeTab, state)
         val clearEnabled = layout.hasItems(activeTab)
         drawSymbol(
             canvas = canvas,
             context = context,
             name = "trash",
-            centerX = metrics.rightControlCenterXPx,
+            centerX = metrics.returnCenterXPx,
             centerY = metrics.controlCenterYPx,
             maxWidthPx = metrics.trashIconWidthPx,
             maxHeightPx = metrics.trashIconHeightPx,
-            color = if (clearEnabled) theme.emojiIcon else theme.disabledText,
+            color = when {
+                !clearEnabled -> theme.disabledText
+                state.clearPressed -> theme.text
+                else -> theme.emojiIcon
+            },
+            alpha = 255,
+        )
+        drawTabs(canvas, context, metrics, theme, layout, activeTab, state)
+        drawSymbol(
+            canvas = canvas,
+            context = context,
+            name = "chevron.right",
+            centerX = metrics.rightControlCenterXPx,
+            centerY = metrics.controlCenterYPx,
+            maxWidthPx = metrics.returnIconWidthPx,
+            maxHeightPx = metrics.returnIconHeightPx,
+            color = if (state.returnPressed) theme.text else theme.emojiIcon,
             alpha = 255,
         )
     }
@@ -541,7 +545,6 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
         }
         previewTextPaint.typeface = paints.typefaceCandidate
         previewTextPaint.textSize = textSizePx
-        previewTextPaint.color = Color.BLACK
         val built = StaticLayout.Builder
             .obtain(text, 0, text.length, previewTextPaint, widthPx)
             .setAlignment(Layout.Alignment.ALIGN_NORMAL)
@@ -571,8 +574,10 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
         if (available <= 0f) return
 
         val textSize = metrics.labelFontSizePx
-        previewTextPaint.color = theme.text
         val textLayout = previewLayout(tab, index, text, available.toInt().coerceAtLeast(1) + 1, textSize)
+        // StaticLayout shares this paint; apply the theme color after any
+        // cache build so the first dark-mode frame is not left black.
+        previewTextPaint.color = theme.text
         val metadata = metadataText(
             timestampMs = layout.timestampFor(tab, index),
             nowMs = stateNowMs,

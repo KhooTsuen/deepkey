@@ -57,6 +57,17 @@ internal class KeyboardGeometryStore(
     val isLandscapeT9Grid: Boolean
         get() = isLandscapeT9 && view.t9Page.isGridPage
 
+    /** Bottom accessory geometry shared by painting and hit-testing for the active layout. */
+    val bottomBarGeometry: BottomBarButtons.Geometry
+        get() {
+            val t9 = t9Metrics
+            return if (isT9Active && t9 != null) {
+                BottomBarButtons.geometry(t9, metrics)
+            } else {
+                BottomBarButtons.geometry(metrics)
+            }
+        }
+
     val candidateStripTopPx: Float
         get() = if (isPortraitT9) t9Metrics?.candidateBarTopPx ?: 0f else 0f
 
@@ -163,7 +174,7 @@ internal class KeyboardGeometryStore(
         val effectiveBarVisible = view.suggestionBarVisible && !isLandscapeT9
         metrics = KeyboardMetrics.compute(environment, effectiveBarVisible)
         t9Metrics = when {
-            isPortraitT9 -> T9Metrics.computePortrait(environment, view.suggestionBarVisible)
+            isPortraitT9 -> T9Metrics.computePortrait(environment, view.suggestionBarVisible, metrics)
             isLandscapeT9 -> T9Metrics.computeLandscape(environment, metrics)
             else -> null
         }
@@ -205,7 +216,7 @@ internal class KeyboardGeometryStore(
                 if (environment.isLandscape) {
                     T9Metrics.computeLandscape(environment, metrics)
                 } else {
-                    T9Metrics.computePortrait(environment, view.suggestionBarVisible)
+                    T9Metrics.computePortrait(environment, view.suggestionBarVisible, metrics)
                 }
                 ).also { t9Metrics = it }
             for (key in T9Layout.keys(
@@ -232,7 +243,7 @@ internal class KeyboardGeometryStore(
             view.plane
         }
         val keyAreaTop = if (isPortraitT9) {
-            val t9 = t9Metrics ?: T9Metrics.computePortrait(environment, view.suggestionBarVisible)
+            val t9 = t9Metrics ?: T9Metrics.computePortrait(environment, view.suggestionBarVisible, metrics)
                 .also { t9Metrics = it }
             // Center the 213pt QWERTY symbol block inside the 217pt T9 key area
             // (row 0 at 85pt, row 3 bottom at 298pt — exact match to iOS 18 符号页首页.PNG).

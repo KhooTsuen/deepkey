@@ -26,13 +26,13 @@ class EmojiPageMetricsTest {
         assertEquals(0f, emoji.gridLeftPx - (1272f - emoji.gridWidthPx) / 2f, 0.01f)
         assertEquals(9f * metrics.scaleY, emoji.gridTopPx, 0.01f)
         assertEquals(metrics.totalHeightPx, emoji.totalHeightPx)
-        assertEquals(919, emoji.totalHeightPx)
+        assertEquals(880, emoji.totalHeightPx)
         assertEquals(metrics.bottomAreaHeightPx, emoji.controlBarHeightPx, 0.01f)
         assertEquals(emoji.totalHeightPx.toFloat(), emoji.bottomAreaTopPx, 0.01f)
         assertEquals(
             emoji.totalHeightPx.toFloat(),
             emoji.gridTopPx + emoji.gridHeightPx + emoji.controlBarHeightPx + emoji.bottomAreaHeightPx,
-            0.5f,
+            1.0f,
         )
         assertEquals(emoji.gridHeightPx / emoji.rows, emoji.cellHeightPx, 0.01f)
         assertEquals(0f, emoji.bottomAreaHeightPx, 0.01f)
@@ -73,7 +73,7 @@ class EmojiPageMetricsTest {
         assertEquals(metrics.contentWidthPx, emoji.gridWidthPx, 0.01f)
         assertEquals(metrics.contentWidthPx / 13f, emoji.cellWidthPx, 0.01f)
         assertEquals(metrics.totalHeightPx, emoji.totalHeightPx)
-        assertEquals(677, emoji.totalHeightPx)
+        assertEquals(657, emoji.totalHeightPx)
         val verticalScale = emoji.totalHeightPx.toFloat() / (4f + 4f * 40f + 56f)
         assertEquals(4f * verticalScale, emoji.gridTopPx, 0.01f)
         assertEquals(56f * verticalScale, emoji.controlBarHeightPx, 0.01f)

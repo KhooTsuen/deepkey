@@ -22,12 +22,14 @@ object KeyboardReference {
     const val SUGGESTION_FONT_SIZE_PT = 17f
     /** QuickType divider ink height inside the 44pt portrait bar (iOS 26/27: 24pt). */
     const val SUGGESTION_DIVIDER_HEIGHT_PT = 24f
-    /** Four 42pt key rows with three 11pt gaps (iOS 26/27). */
-    const val KEY_AREA_HEIGHT_PT = 201f
+    /** Four 42pt key rows with three compact 7pt gaps. */
+    const val KEY_HEIGHT_PT = 42f
+    /** Vertical gap between QWERTY key rows (iOS reference was 11pt). */
+    const val ROW_GAP_PT = 7f
+    const val ROW_PITCH_PT = KEY_HEIGHT_PT + ROW_GAP_PT
+    const val KEY_AREA_HEIGHT_PT = 3f * ROW_PITCH_PT + KEY_HEIGHT_PT
     /** Bottom band matches the 44pt candidate strip and hosts the two corner buttons. */
     const val BOTTOM_AREA_HEIGHT_PT = 44f
-    const val KEY_HEIGHT_PT = 42f
-    const val ROW_PITCH_PT = 53f
     /** Global key-size increase used by the QWERTY portrait/landscape layouts. */
     const val PORTRAIT_KEY_SCALE = 1.10f
     const val LANDSCAPE_KEY_SCALE = 1.10f
@@ -58,7 +60,9 @@ object KeyboardReference {
      * [AdaptivePolicy.MAX_LANDSCAPE_KEYBOARD_HEIGHT_RATIO].
      */
     const val LANDSCAPE_KEY_HEIGHT_DP = 28f
-    const val LANDSCAPE_ROW_PITCH_DP = 34.3f
+    /** Compact gap between landscape key rows (reference was 6.3dp). */
+    const val LANDSCAPE_ROW_GAP_DP = 4.5f
+    const val LANDSCAPE_ROW_PITCH_DP = LANDSCAPE_KEY_HEIGHT_DP + LANDSCAPE_ROW_GAP_DP
     const val LANDSCAPE_TOP_PADDING_DP = 4f
     const val LANDSCAPE_SUGGESTION_BAR_HEIGHT_DP = 37.7f
 }

@@ -244,6 +244,54 @@
             <!-- iOS typing aids: Auto-Correction, punctuation, Slide to Type, shortcuts, one hand -->
             <include layout="@layout/view_keyboard_typing_aids" />
 
+            <!-- Section: Chinese keyboard style -->
+            <TextView
+                style="@style/IosSectionHeader"
+                android:text="@string/settings_section_chinese_keyboard" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_ios_card"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/setting_chinese_layout_row"
+                    style="@style/IosNavRow"
+                    android:background="@drawable/bg_ios_card_single_ripple">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingEnd="10dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/setting_chinese_layout_title"
+                            android:textColor="@color/ios_text_primary"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/setting_chinese_layout_row_sub"
+                            android:textColor="@color/ios_text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/setting_chinese_layout_value"
+                        style="@style/IosNavRowValue" />
+
+                    <TextView
+                        style="@style/IosNavChevron" />
+                </LinearLayout>
+            </LinearLayout>
+
             <!-- Section 3: Bottom spacing -->
             <TextView
                 style="@style/IosSectionHeader"

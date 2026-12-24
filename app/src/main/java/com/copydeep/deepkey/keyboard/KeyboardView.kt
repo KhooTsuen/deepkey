@@ -351,6 +351,8 @@ class KeyboardView @JvmOverloads constructor(
     internal val isT9Grid: Boolean get() = geometry.isT9Grid
     internal val isPortraitT9Grid: Boolean get() = geometry.isPortraitT9Grid
     internal val isLandscapeT9Grid: Boolean get() = geometry.isLandscapeT9Grid
+    internal val bottomBarGeometry: BottomBarButtons.Geometry
+        get() = geometry.bottomBarGeometry
     internal val candidateStripTopPx: Float get() = geometry.candidateStripTopPx
     internal val candidateStripHeightPx: Float get() = geometry.candidateStripHeightPx
     internal val candidatePanelRowHeightPx: Float get() = geometry.candidatePanelRowHeightPx

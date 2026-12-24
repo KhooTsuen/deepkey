@@ -166,10 +166,12 @@ class ClipboardPageTouchTest {
         tapCell(ClipboardTab.FAVORITES, 0)
         assertEquals(listOf("fav one"), pasted)
 
-        // Tapping Trash opens inline bottom-bar confirmation; tapping a card
+        // Tapping Trash (left slot) opens inline bottom-bar confirmation; tapping a card
         // outside Cancel/Confirm neither pastes nor dismisses confirmation.
         val metrics = onMain { view.metrics.emojiPage }
-        tap(metrics.deleteCenterXPx, metrics.controlCenterYPx)
+        val trashX = metrics.returnCenterXPx
+        val confirmX = metrics.deleteCenterXPx
+        tap(trashX, metrics.controlCenterYPx)
         assertTrue(clearedTabs.isEmpty())
         val pastedBeforeOutsideTap = pasted.size
         tapCell(ClipboardTab.FAVORITES, 0)
@@ -181,8 +183,8 @@ class ClipboardPageTouchTest {
         assertEquals(2, onMain { view.clipboardPageLayout!!.favoriteItems.size })
 
         // Confirming clears only Favorites, keeping Recent untouched.
-        tap(metrics.deleteCenterXPx, metrics.controlCenterYPx)
-        tap(metrics.deleteCenterXPx, metrics.controlCenterYPx)
+        tap(trashX, metrics.controlCenterYPx)
+        tap(confirmX, metrics.controlCenterYPx)
         assertEquals(listOf(ClipboardTab.FAVORITES), clearedTabs)
         assertTrue(onMain { view.clipboardPageLayout!!.favoriteItems.isEmpty() })
         assertEquals(3, onMain { view.clipboardPageLayout!!.recentItems.size })
@@ -190,8 +192,8 @@ class ClipboardPageTouchTest {
         // Switch back to Recent and confirm clearing Recent.
         tap(recentTabX, tabY)
         assertEquals(ClipboardTab.RECENT, onMain { view.clipboardPage.activeTab })
-        tap(metrics.deleteCenterXPx, metrics.controlCenterYPx)
-        tap(metrics.deleteCenterXPx, metrics.controlCenterYPx)
+        tap(trashX, metrics.controlCenterYPx)
+        tap(confirmX, metrics.controlCenterYPx)
         assertEquals(listOf(ClipboardTab.FAVORITES, ClipboardTab.RECENT), clearedTabs)
         assertTrue(onMain { view.clipboardPageLayout!!.recentItems.isEmpty() })
     }
@@ -258,8 +260,8 @@ class ClipboardPageTouchTest {
         assertTrue(onMain { view.isClipboardPageActive })
         assertEquals(0, closed)
 
-        // Second Return closes the clipboard page itself.
-        tap(metrics.returnCenterXPx, metrics.controlCenterYPx)
+        // Second Return (now the right bottom control) closes the clipboard page itself.
+        tap(metrics.rightControlCenterXPx, metrics.controlCenterYPx)
         assertEquals(1, closed)
         assertFalse(onMain { view.isClipboardPageActive })
     }
@@ -380,7 +382,7 @@ class ClipboardPageTouchTest {
     @Test
     fun slidingOffBottomBarButtonPermanentlyCancelsPress() {
         val metrics = onMain { view.metrics.emojiPage }
-        val returnX = metrics.returnCenterXPx
+        val returnX = metrics.rightControlCenterXPx
         val returnY = metrics.controlCenterYPx
         // Press Return, slide away, then slide back onto Return and release:
         // permanent slide-off cancellation must not close the clipboard page.

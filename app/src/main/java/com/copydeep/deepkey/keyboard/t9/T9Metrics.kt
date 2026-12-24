@@ -1,7 +1,6 @@
 package com.copydeep.deepkey.keyboard.t9
 
 import com.copydeep.deepkey.keyboard.KeyboardMetrics
-import com.copydeep.deepkey.keyboard.style.AdaptivePolicy
 import com.copydeep.deepkey.keyboard.style.KeyboardEnvironment
 import com.copydeep.deepkey.keyboard.style.KeyboardReference
 import kotlin.math.max
@@ -36,9 +35,10 @@ data class T9LandscapePanelMetrics(
  * Resolved portrait & landscape pixel geometry for the Chinese 9-key (T9) grid
  * pages (`LETTERS`, `NUMBERS`, `NUMBERS_MORE`).
  *
- * - Portrait (iPhone 16 Pro Max `440 × 956 pt @3x`, iOS 18.7.8):
- *   total height `378.0 pt` = `32 pt` persistent pinyin bar + `51 pt` candidate
- *   bar + `217 pt` 4-row grid + `78 pt` bottom gesture area.
+ * - Portrait: uses the same QWERTY candidate strip height and bottom area
+ *   height/vertical scale as [KeyboardMetrics], with the T9-only `32 pt`
+ *   pinyin bar stacked above the shared candidate strip and the 4-row T9 grid
+ *   (`217 pt`) providing its own key height.
  * - Landscape (`715 pt` centered content block):
  *   reuses [com.copydeep.deepkey.keyboard.style.LandscapeStyle]'s bar-off
  *   vertical frame (`181 pt` on iOS 18 / `521 px` on PLQ110, identical across
@@ -142,13 +142,15 @@ data class T9Metrics(
         const val PINYIN_BAR_MIN_CELL_WIDTH_PT = 32f
         const val PINYIN_BAR_GAP_PT = 4f
 
-        const val CANDIDATE_BAR_HEIGHT_PT = 51f
+        /** Candidate strip matches QWERTY's 44pt strip. */
+        const val CANDIDATE_BAR_HEIGHT_PT = KeyboardReference.SUGGESTION_BAR_HEIGHT_PT
         const val TOP_PADDING_PT = 8f
         const val KEY_HEIGHT_PT = 50f
         const val ROW_PITCH_PT = 55.67f
         /** 3 * 55.67 + 50 = 217.01pt (measured 651px = 217.0pt). */
         const val KEY_AREA_HEIGHT_PT = 217f
-        const val BOTTOM_AREA_HEIGHT_PT = 78f
+        /** Bottom accessory band matches QWERTY's 44pt band. */
+        const val BOTTOM_AREA_HEIGHT_PT = KeyboardReference.BOTTOM_AREA_HEIGHT_PT
 
         // Portrait 5 equal columns across 440pt: 3 + 5*82 + 4*6 + 3 = 440pt.
         const val OUTER_MARGIN_PT = 3f
@@ -194,35 +196,42 @@ data class T9Metrics(
         const val MAX_PORTRAIT_T9_HEIGHT_RATIO = 0.44f
         const val PORTRAIT_KEY_SCALE = 1.10f
 
-        /** Largest portrait T9 key height (in physical px) allowed for [displayHeightPx]. */
-        fun maxPortraitKeyHeightPx(displayHeightPx: Float): Float {
-            val units = (
-                PINYIN_BAR_HEIGHT_PT +
-                    CANDIDATE_BAR_HEIGHT_PT +
-                    KEY_AREA_HEIGHT_PT +
-                    BOTTOM_AREA_HEIGHT_PT
-                ) / KEY_HEIGHT_PT
-            return displayHeightPx * MAX_PORTRAIT_T9_HEIGHT_RATIO / units
-        }
-
         fun computePortrait(
             environment: KeyboardEnvironment,
             suggestionBarVisible: Boolean = true,
+            qwertyMetrics: KeyboardMetrics? = null,
         ): T9Metrics {
             val contentWidth = max(environment.windowWidthPx, 1).toFloat()
             val scaleX = contentWidth / REFERENCE_WIDTH_PT
 
-            // Mirror PortraitStyle in physical pixels so T9 stays DPI-immune,
-            // honors the 42% cap, and keeps its 217pt key area taller than
-            // QWERTY's 213pt symbol block at every narrow window width.
+            // Mirror PortraitStyle in physical pixels so T9 stays DPI-immune
+            // and honors the portrait height cap. Candidate strip and bottom
+            // band are borrowed from QWERTY, so the cap subtracts their exact
+            // pixel heights before sizing the remaining pinyin bar + T9 grid.
             val widthBasedKeyHeightPx =
                 KEY_HEIGHT_PT * contentWidth / REFERENCE_WIDTH_PT * PORTRAIT_KEY_SCALE
-            val maxKeyHeightPx = maxPortraitKeyHeightPx(environment.displayHeightPx.toFloat())
+            val reference = qwertyMetrics
+                ?: KeyboardMetrics.compute(environment, suggestionBarVisible)
+            val fixedBarHeightPx = reference.suggestionBarHeightPx + reference.bottomAreaHeightPx
+            val t9ScaledUnits = (
+                (if (suggestionBarVisible) PINYIN_BAR_HEIGHT_PT else TOP_PADDING_PT) +
+                    KEY_AREA_HEIGHT_PT
+                ) / KEY_HEIGHT_PT
+            val targetHeightPx =
+                environment.displayHeightPx * MAX_PORTRAIT_T9_HEIGHT_RATIO
+            val maxKeyHeightPx = max(
+                1f,
+                (targetHeightPx - fixedBarHeightPx) / t9ScaledUnits,
+            )
             val keyHeightPx = max(1f, min(widthBasedKeyHeightPx, maxKeyHeightPx))
             val scaleY = keyHeightPx / KEY_HEIGHT_PT
 
             val pinyinBarHeight = if (suggestionBarVisible) PINYIN_BAR_HEIGHT_PT * scaleY else 0f
-            val candidateBarHeight = if (suggestionBarVisible) CANDIDATE_BAR_HEIGHT_PT * scaleY else 0f
+            val candidateBarHeight = if (suggestionBarVisible) {
+                reference.suggestionBarHeightPx
+            } else {
+                0f
+            }
             val keyAreaTop = if (suggestionBarVisible) {
                 pinyinBarHeight + candidateBarHeight
             } else {
@@ -230,18 +239,7 @@ data class T9Metrics(
             }
             val keyAreaHeight = KEY_AREA_HEIGHT_PT * scaleY
             val rowPitchPx = ROW_PITCH_PT * scaleY
-
-            val autoBottomPt = if (environment.isButtonNavigation) {
-                AdaptivePolicy.BUTTON_NAV_PORTRAIT_BOTTOM_AREA_PT
-            } else {
-                BOTTOM_AREA_HEIGHT_PT
-            }
-            val bottomAreaHeight = AdaptivePolicy.resolveBottomAreaPx(
-                overridePt = environment.portraitBottomAreaPt,
-                defaultBottomPx = autoBottomPt * scaleY,
-                visualPtPx = scaleY,
-                maxPt = AdaptivePolicy.MAX_PORTRAIT_BOTTOM_AREA_PT,
-            )
+            val bottomAreaHeight = reference.bottomAreaHeightPx
 
             val keyScale = environment.settings.effectiveKeyFontScale
             val candidateScale = environment.settings.effectiveChineseCandidateFontScale

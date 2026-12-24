@@ -78,6 +78,14 @@ data class EmojiPageMetrics(
     fun hitClearControl(x: Float, y: Float): Boolean =
         isInControlBar(y) && x >= rightControlCenterXPx - clearHitRadiusPx && x <= anchorRightPx
 
+    /** Clipboard main page: Trash/Clear moved to the left to avoid the keyboard's clipboard button. */
+    fun hitClipboardClearControl(x: Float, y: Float): Boolean =
+        isInControlBar(y) && x >= anchorLeftPx && x <= returnCenterXPx + clearHitRadiusPx
+
+    /** Clipboard main page: Return-to-keyboard moved to the right control slot. */
+    fun hitClipboardReturnControl(x: Float, y: Float): Boolean =
+        isInControlBar(y) && x >= rightControlCenterXPx - returnHitRadiusPx && x <= anchorRightPx
+
     /** Center X of category slot [index] out of [count] evenly spaced icons. */
     fun categoryCenterX(index: Int, count: Int): Float {
         if (count <= 0) return (categoryBarLeftPx + categoryBarRightPx) / 2f

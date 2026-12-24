@@ -251,6 +251,44 @@ class ClipboardPageLayoutTest {
     }
 
     @Test
+    fun clipboardMainPageSwapsClearToLeftAndReturnToRight() {
+        for (landscape in listOf(false, true)) {
+            val metrics = metrics(landscape)
+            val y = metrics.controlCenterYPx
+            val leftX = metrics.returnCenterXPx
+            val rightX = metrics.rightControlCenterXPx
+
+            // Main clipboard page: Trash/Clear on the left, Return-to-keyboard on the right.
+            assertTrue(metrics.hitClipboardClearControl(leftX, y))
+            assertTrue(metrics.hitClipboardClearControl(metrics.anchorLeftPx, y))
+            assertTrue(metrics.hitClipboardReturnControl(rightX, y))
+            assertTrue(metrics.hitClipboardReturnControl(metrics.anchorRightPx, y))
+
+            // Opposite-side taps must not trigger the wrong clipboard control.
+            assertFalse(metrics.hitClipboardReturnControl(leftX, y))
+            assertFalse(metrics.hitClipboardClearControl(rightX, y))
+            assertFalse(metrics.hitClipboardReturnControl(leftX, metrics.gridTopPx + 10f))
+            assertFalse(metrics.hitClipboardClearControl(rightX, metrics.gridTopPx + 10f))
+
+            // Confirm-bar Cancel/Confirm keep the original left/right semantics.
+            assertEquals(
+                ClipboardPageLayout.CONFIRM_BUTTON_CANCEL,
+                ClipboardPageLayout(
+                    recentEntries = listOf("a"),
+                    metrics = metrics,
+                ).confirmBarButtonAt(leftX, y),
+            )
+            assertEquals(
+                ClipboardPageLayout.CONFIRM_BUTTON_CONFIRM,
+                ClipboardPageLayout(
+                    recentEntries = listOf("a"),
+                    metrics = metrics,
+                ).confirmBarButtonAt(rightX, y),
+            )
+        }
+    }
+
+    @Test
     fun customMaxEntriesCapsBothRecentAndFavorites() {
         val metrics = metrics(landscape = false)
         val layout = ClipboardPageLayout(

@@ -18,18 +18,18 @@ internal class BottomBarPainter {
     fun draw(
         canvas: Canvas,
         context: Context,
-        metrics: KeyboardMetrics,
+        geometry: BottomBarButtons.Geometry,
         theme: KeyboardTheme,
         pressedButton: Int,
         paints: KeyboardPaints,
     ) {
-        if (!BottomBarButtons.isVisible(metrics)) return
-        val xScale = metrics.scaleX
-        val visualPt = metrics.appearance.visualPtPx
-        val cy = BottomBarButtons.centerY(metrics)
+        if (!geometry.isVisible()) return
+        val xScale = geometry.scaleX
+        val visualPt = geometry.visualPtPx
+        val cy = geometry.centerY()
 
         if (pressedButton != BottomBarButtons.NONE) {
-            val cx = BottomBarButtons.centerX(metrics, pressedButton)
+            val cx = geometry.centerX(pressedButton)
             val rx = BottomBarButtons.PRESSED_BACKGROUND_PT * xScale
             val ry = BottomBarButtons.PRESSED_BACKGROUND_PT * visualPt
             paints.fill.style = Paint.Style.FILL
@@ -43,7 +43,7 @@ internal class BottomBarPainter {
             canvas = canvas,
             context = context,
             name = "keyboard.chevron.compact.down",
-            centerX = BottomBarButtons.centerX(metrics, BottomBarButtons.HIDE_KEYBOARD),
+            centerX = geometry.centerX(BottomBarButtons.HIDE_KEYBOARD),
             centerY = cy,
             maxWidthPx = BottomBarButtons.KEYBOARD_ICON_WIDTH_PT * xScale,
             maxHeightPx = BottomBarButtons.KEYBOARD_ICON_HEIGHT_PT * visualPt,
@@ -55,7 +55,7 @@ internal class BottomBarPainter {
             canvas = canvas,
             context = context,
             name = "document.on.document",
-            centerX = BottomBarButtons.centerX(metrics, BottomBarButtons.CLIPBOARD),
+            centerX = geometry.centerX(BottomBarButtons.CLIPBOARD),
             centerY = cy,
             maxWidthPx = BottomBarButtons.CLIPBOARD_ICON_WIDTH_PT * xScale,
             maxHeightPx = BottomBarButtons.CLIPBOARD_ICON_HEIGHT_PT * visualPt,

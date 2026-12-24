@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.18.2-007AFF" alt="v1.18.2">
+  <img src="https://img.shields.io/badge/version-v1.18.8-007AFF" alt="v1.18.8">
   <img src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white" alt="Android 9+">
   <img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0">
   <img src="https://img.shields.io/badge/offline-100%25-success" alt="100% Offline">
@@ -23,7 +23,7 @@
 
 | 项目 | 说明 |
 |---|---|
-| **当前版本** | `v1.18.2`，iOS 原生键盘对标实现见 [docs/ios-keyboard-parity.md](docs/ios-keyboard-parity.md) |
+| **当前版本** | `v1.18.8`，iOS 原生键盘对标实现见 [docs/ios-keyboard-parity.md](docs/ios-keyboard-parity.md) |
 | **包名** | `com.copydeep.deepkey` |
 | **系统支持** | Android 9+（`minSdk 28` / `targetSdk 36`） |
 | **架构支持** | `arm64-v8a`（现代 64 位直板手机） |
@@ -50,8 +50,8 @@
 
 ### 中英文双语输入
 - **英文全键盘**：字母 / 数字 / 符号三平面；离线 QuickType 智能预测与本机学习，支持原文候选格、无撇号缩略词提示（如 `dont → don't`、`im → I'm`）、候选级单步拼写建议、自动大小写与可撤销的 Auto-Correction（设置中可关闭）。
-- **中文全键盘（全拼）**：内置 `librime 1.18.2` 与预编译 `rime-ice`（雾凇拼音），开箱即用免本机编译；支持平翘舌（`zh/z`、`ch/c`、`sh/s`）与部分前后鼻音（`en/eng`、`in/ing`）双向模糊音、触点感知 26 键拼音纠错（顺序打反、邻键按偏与非法连按，均支持设置内即时独立开关）、展开候选网格、前缀上屏与离线上下文联想。1.18.2 增补完整中文下一词预测表、完整混合预测词表与词级拼音纠错（如 `woziang` / `eoziang` → `woxiang` → `我想`，覆盖 1–2 edit、Top-N 候选和 tap hint 加权）。
-- **中文九宫格（T9）**：在「键盘布局」中与中文全键盘二选一；支持竖屏与横屏分栏布局、级联音节锁定与「选拼音」循环、四向快划与长按十字盘、常用标点连击及数字「更多」页。
+- **中文全键盘（全拼）**：内置 `librime 1.18.2` 与预编译 `rime-ice`（雾凇拼音），开箱即用免本机编译；支持平翘舌（`zh/z`、`ch/c`、`sh/s`）与部分前后鼻音（`en/eng`、`in/ing`）双向模糊音、触点感知 26 键拼音纠错（顺序打反、邻键按偏与非法连按，均支持设置内即时独立开关）、展开候选网格、前缀上屏与离线上下文联想。1.18.2 增补完整中文下一词预测表、完整混合预测词表与词级拼音纠错（如 `woziang` / `eoziang` → `woxiang` → `我想`，覆盖 1–2 edit、Top-N 候选和 tap hint 加权）。1.18.3 收紧 QWERTY 竖屏与横屏行间距，按键高度保持不变；1.18.4 让九宫格的候选条高度、底部空隙和左下/右下按钮位置与 26 键完全一致；1.18.5 在键盘设置新增「中文键盘样式」选择（26 键 / 九宫格）；1.18.6 将剪贴板页的删除与返回按钮左右互换，避免误触清空；1.18.7 修复深色模式首次进入剪贴板内容文字仍为黑色的问题；1.18.8 明确两个入口分工：启动页「键盘语言与布局」负责中文开关与初始布局，键盘设置「中文键盘样式」负责 26 键 / 九宫格快速切换。
+- **中文九宫格（T9）**：在启动页「键盘语言与布局」中开关并与英文全键盘搭配，可在键盘设置中快速切换 26 键 / 九宫格；支持竖屏与横屏分栏布局、级联音节锁定与「选拼音」循环、四向快划与长按十字盘、常用标点连击及数字「更多」页。
 - **输入框智能适配**：自动识别密码、邮箱、地址栏、数字/电话、多行文本及终端等场景，切换合适键盘形态与 Return 动作键。
 
 ### iOS 输入辅助（1.4.0）
@@ -66,17 +66,17 @@
 - **空格长按轨迹板**：全键盘与九宫格均支持长按空格精细移动光标，按字素簇步进不拆乱复合 Emoji，首尾边界不失焦。
 - **完整手势体系**：地球键点按切换语言、长按呼出「剪切板 / 表情 / 收起」菜单；支持 Shift 单击/大写锁定/和弦/斜滑、临时切页滑选与双指和弦、加速连删及横竖屏旋转状态保持。
 - **表情、颜文字与本地剪切板**：内置 Unicode 17.0 基础 Emoji 整页（按系统字体动态过滤）与常用颜文字条；本地剪切板支持「收藏 / 最近」双页卡片、两行预览、相对时间与字数、长按卡片滑动选择收藏/查看/删除、全文查看、底栏原地确认删除以及复制后键盘顶边悬浮胶囊一键快捷粘贴（密码框自动隐藏）。底部功能行与键盘页底部附件按钮对齐。
-- **独立设置中心**：支持应用界面中/英切换、键盘布局选择、声音/触感/快捷粘贴/模糊拼音/拼音纠错/自动纠错/智能标点/句号快捷键/滑行输入/文本替换独立开关与单手键盘选择、横竖屏底部留白与字号实时调节，以及完整离线开源协议阅读。
+- **独立设置中心**：支持应用界面中/英切换、键盘语言与布局开关、中文键盘样式切换、声音/触感/快捷粘贴/模糊拼音/拼音纠错/自动纠错/智能标点/句号快捷键/滑行输入/文本替换独立开关与单手键盘选择、横竖屏底部留白与字号实时调节，以及完整离线开源协议阅读。
 
 ---
 
 ## 安装与启用
 
-1. 前往 [Releases](https://github.com/KhooTsuen/deepkey/releases) 下载最新安装包（`deepkey-v1.18.2-arm64-v8a-debug.apk`）。
+1. 前往 [Releases](https://github.com/KhooTsuen/deepkey/releases) 下载最新安装包（`deepkey-v1.18.8-arm64-v8a-debug.apk`）。
 2. 安装后打开 **DeepKey**，点击 **启用键盘** 在系统设置中勾选 DeepKey，并在输入法切换器中设为当前输入法。
 3. 可选使用 `adb` 安装（部分 ROM 如 ColorOS 需加 `--no-streaming`）：
    ```bash
-   adb install --no-streaming -r deepkey-v1.18.2-arm64-v8a-debug.apk
+   adb install --no-streaming -r deepkey-v1.18.8-arm64-v8a-debug.apk
    adb shell ime enable com.copydeep.deepkey/.ime.DeepKeyService
    adb shell ime set com.copydeep.deepkey/.ime.DeepKeyService
    ```

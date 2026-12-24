@@ -120,7 +120,7 @@ internal class KeyboardCanvasRenderer(
             bottomBarPainter.draw(
                 canvas = canvas,
                 context = view.context,
-                metrics = metrics,
+                geometry = view.bottomBarGeometry,
                 theme = theme,
                 pressedButton = view.pressedBottomBarButton,
                 paints = paints,
