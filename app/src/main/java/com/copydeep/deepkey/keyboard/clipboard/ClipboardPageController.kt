@@ -10,6 +10,7 @@ import com.copydeep.deepkey.keyboard.core.DelayedTimer
 import com.copydeep.deepkey.keyboard.core.FeedbackEvent
 import com.copydeep.deepkey.keyboard.core.FloatValueAnimator
 import com.copydeep.deepkey.keyboard.emoji.EmojiPageController
+import com.copydeep.deepkey.keyboard.style.ClipboardButtonLayout
 import com.copydeep.deepkey.keyboard.tuning.KeyboardStrings
 import kotlin.math.abs
 import kotlin.math.max
@@ -68,6 +69,19 @@ internal class ClipboardPageController(private val view: KeyboardView) {
     )
 
     private val layout: ClipboardPageLayout? get() = view.clipboardPageLayout
+    private val buttonsSwapped: Boolean
+        get() = view.geometry.settings.clipboardButtonLayout ==
+            ClipboardButtonLayout.CLEAR_LEFT_RETURN_RIGHT
+
+    private fun hitReturnControl(x: Float, y: Float): Boolean {
+        val m = view.metrics.emojiPage
+        return if (buttonsSwapped) m.hitClipboardReturnControl(x, y) else m.hitReturnControl(x, y)
+    }
+
+    private fun hitClearControl(x: Float, y: Float): Boolean {
+        val m = view.metrics.emojiPage
+        return if (buttonsSwapped) m.hitClipboardClearControl(x, y) else m.hitClearControl(x, y)
+    }
 
     fun resetForEntry(tab: ClipboardTab = ClipboardTab.RECENT) {
         activeTab = tab
@@ -164,6 +178,7 @@ internal class ClipboardPageController(private val view: KeyboardView) {
             -> -1
         }
         state.confirmHighlightAll = pending is ClipboardConfirm.ClearTab && pending.tab == activeTab
+        state.clipboardButtonLayout = view.geometry.settings.clipboardButtonLayout
     }
 
     fun onTouchEvent(event: MotionEvent): Boolean {
@@ -209,8 +224,8 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         val pageMetrics = view.metrics.emojiPage
         val currentLayout = layout
         val clearEnabled = currentLayout?.hasItems(activeTab) == true
-        startedOnReturn = pageMetrics.hitClipboardReturnControl(x, y)
-        startedOnClear = !startedOnReturn && clearEnabled && pageMetrics.hitClipboardClearControl(x, y)
+        startedOnReturn = hitReturnControl(x, y)
+        startedOnClear = !startedOnReturn && clearEnabled && hitClearControl(x, y)
         returnPressed = startedOnReturn
         clearPressed = startedOnClear
         val hitTab = if (startedOnReturn || startedOnClear) {
@@ -263,7 +278,6 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         if (idx < 0) return
         val x = event.getX(idx)
         val y = event.getY(idx)
-        val pageMetrics = view.metrics.emojiPage
         if (isTabDragging) {
             val currentLayout = layout ?: return
             val tabIdx = currentLayout.tabIndexForX(x)
@@ -279,14 +293,14 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         }
         if (startedOnReturn) {
             // Sliding off a bottom-bar action cancels that touch permanently.
-            if (returnPressed && !pageMetrics.hitClipboardReturnControl(x, y)) {
+            if (returnPressed && !hitReturnControl(x, y)) {
                 returnPressed = false
                 view.invalidate()
             }
             return
         }
         if (startedOnClear) {
-            if (clearPressed && !pageMetrics.hitClipboardClearControl(x, y)) {
+            if (clearPressed && !hitClearControl(x, y)) {
                 clearPressed = false
                 view.invalidate()
             }
@@ -378,13 +392,12 @@ internal class ClipboardPageController(private val view: KeyboardView) {
         }
         resetGridTouch()
 
-        val pageMetrics = view.metrics.emojiPage
         when {
-            wasReturn -> if (wasReturnPressed && pageMetrics.hitClipboardReturnControl(x, y)) {
+            wasReturn -> if (wasReturnPressed && hitReturnControl(x, y)) {
                 view.closeClipboardPage()
             }
             wasClear -> if (wasClearPressed &&
-                pageMetrics.hitClipboardClearControl(x, y) &&
+                hitClearControl(x, y) &&
                 currentLayout?.hasItems(activeTab) == true
             ) {
                 confirm.open(ClipboardConfirm.ClearTab(activeTab))

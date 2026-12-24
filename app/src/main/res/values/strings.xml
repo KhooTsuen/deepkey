@@ -84,7 +84,7 @@
     <string name="license_item_unicode_title" translatable="false">Unicode 17.0 Emoji</string>
     <string name="license_item_unicode_desc">Standard emoji catalog</string>
 
-    <string name="keyboard_settings_intro">Adjust the Chinese keyboard style, keyboard feedback, features, bottom spacing, and font sizes. Changes apply immediately.</string>
+    <string name="keyboard_settings_intro">Adjust the Chinese keyboard style, keyboard feedback, features, keyboard layout, and font sizes. Changes apply immediately.</string>
     <string name="settings_reset">Reset</string>
     <string name="settings_section_feedback">Keyboard Feedback</string>
     <string name="setting_key_sound_title">Sound</string>
@@ -101,13 +101,33 @@
     <string name="setting_chinese_layout_qwerty_sub">Standard full keyboard with fuzzy Pinyin, word correction, and secondary English candidates</string>
     <string name="setting_chinese_layout_t9_title">Chinese 9-Key</string>
     <string name="setting_chinese_layout_t9_sub">Nine-key keypad with pinyin selection, directional flicks, and punctuation cycling</string>
+    <string name="settings_section_clipboard">Clipboard</string>
+    <string name="setting_clipboard_buttons_title">Bottom Buttons</string>
+    <string name="setting_clipboard_buttons_value_swapped">Clear left · Return right</string>
+    <string name="setting_clipboard_buttons_value_classic">Return left · Clear right</string>
+    <string name="setting_clipboard_buttons_dialog_sub">Pick the clipboard main-page button order. The default avoids overlapping the bottom-right clipboard entry on the keyboard.</string>
+    <string name="setting_clipboard_buttons_swapped_title">Clear left · Return right (Recommended)</string>
+    <string name="setting_clipboard_buttons_swapped_sub">Returning from the keyboard clipboard button lands on Return to keyboard</string>
+    <string name="setting_clipboard_buttons_classic_title">Return left · Clear right (Classic)</string>
+    <string name="setting_clipboard_buttons_classic_sub">Restores the keyboard-aligned order, placing Clear where the clipboard entry was</string>
     <string name="setting_quick_paste_title">Quick Paste</string>
     <string name="setting_quick_paste_sub">Show paste capsule above keyboard; hidden in passwords</string>
     <string name="setting_fuzzy_pinyin_title">Fuzzy Pinyin</string>
     <string name="setting_fuzzy_pinyin_sub">Match zh/z, ch/c, sh/s, and en/eng, in/ing</string>
     <string name="setting_pinyin_correction_title">Pinyin Correction</string>
     <string name="setting_pinyin_correction_sub">Correct transposition, adjacent-key, and double-tap typos in 26-key Pinyin</string>
-    <string name="settings_section_layout">Bottom Spacing</string>
+    <string name="settings_section_layout">Keyboard Layout</string>
+    <string name="setting_row_spacing_title">Row Spacing</string>
+    <string name="setting_row_spacing_value_compact">Compact</string>
+    <string name="setting_row_spacing_value_standard">Standard</string>
+    <string name="setting_row_spacing_value_relaxed">Relaxed</string>
+    <string name="setting_row_spacing_dialog_sub">Applies to the 26-key QWERTY keyboard in portrait and landscape; the 9-key grid keeps its own spacing.</string>
+    <string name="setting_row_spacing_compact_title">Compact</string>
+    <string name="setting_row_spacing_compact_sub">Tighter gaps and shorter keyboard (5pt portrait / 3.5dp landscape reference)</string>
+    <string name="setting_row_spacing_standard_title">Standard</string>
+    <string name="setting_row_spacing_standard_sub">Default spacing (7pt portrait / 4.5dp landscape reference)</string>
+    <string name="setting_row_spacing_relaxed_title">Relaxed</string>
+    <string name="setting_row_spacing_relaxed_sub">Wider gaps to reduce mistaps (9pt portrait / 5.5dp landscape reference)</string>
     <string name="bottom_spacing_title">Portrait</string>
     <string name="landscape_bottom_spacing_title">Landscape</string>
     <string name="bottom_spacing_auto">Auto · %d pt</string>

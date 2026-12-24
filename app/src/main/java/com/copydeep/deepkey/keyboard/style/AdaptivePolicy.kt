@@ -98,11 +98,18 @@ object AdaptivePolicy {
      * Vertical units are expressed in key heights using the reference candidate
      * bar, key area and bottom accessory.
      */
-    fun maxPortraitKeyHeightPx(displayHeightPx: Float): Float {
+    fun maxPortraitKeyHeightPx(
+        displayHeightPx: Float,
+        rowGapPt: Float = KeyboardReference.ROW_GAP_PT,
+    ): Float {
+        val keyAreaPt = (
+            3f * (KeyboardReference.KEY_HEIGHT_PT + rowGapPt) +
+                KeyboardReference.KEY_HEIGHT_PT
+            )
         val units = (
             KeyboardReference.SUGGESTION_BAR_HEIGHT_PT +
                 KeyboardReference.KEY_AREA_TOP_GAP_PT +
-                KeyboardReference.KEY_AREA_HEIGHT_PT +
+                keyAreaPt +
                 KeyboardReference.BOTTOM_AREA_HEIGHT_PT
             ) / KeyboardReference.KEY_HEIGHT_PT
         return displayHeightPx * MAX_PORTRAIT_KEYBOARD_HEIGHT_RATIO / units

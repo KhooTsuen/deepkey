@@ -545,6 +545,92 @@ class KeyboardEnvironmentTest {
             true,
             KeyboardSettings(keyFontScale = 1.05f).hasCustomizedAppearance(isButtonNavigation = false),
         )
+        assertEquals(
+            true,
+            KeyboardSettings(rowSpacing = KeyboardRowSpacing.COMPACT)
+                .hasCustomizedAppearance(isButtonNavigation = false),
+        )
+    }
+
+    @Test
+    fun rowSpacingScalesQwertyRowPitchAndAreaInBothOrientations() {
+        val portraitEnv = KeyboardEnvironment.synthetic(
+            windowWidthPx = 1272,
+            density = 3.5f,
+            displayWidthPx = 1272,
+            displayHeightPx = 2800,
+        )
+        val portraitCompact = KeyboardMetrics.compute(
+            portraitEnv.copy(settings = KeyboardSettings(rowSpacing = KeyboardRowSpacing.COMPACT)),
+            suggestionBarVisible = true,
+        )
+        val portraitStandard = KeyboardMetrics.compute(
+            portraitEnv,
+            suggestionBarVisible = true,
+        )
+        val portraitRelaxed = KeyboardMetrics.compute(
+            portraitEnv.copy(settings = KeyboardSettings(rowSpacing = KeyboardRowSpacing.RELAXED)),
+            suggestionBarVisible = true,
+        )
+        assertEquals(portraitStandard.keyHeightPx, portraitCompact.keyHeightPx, 0.01f)
+        assertEquals(portraitStandard.keyHeightPx, portraitRelaxed.keyHeightPx, 0.01f)
+        assertTrue(portraitCompact.rowPitchPx < portraitStandard.rowPitchPx)
+        assertTrue(portraitStandard.rowPitchPx < portraitRelaxed.rowPitchPx)
+        assertTrue(portraitCompact.keyAreaHeightPx < portraitStandard.keyAreaHeightPx)
+        assertTrue(portraitStandard.keyAreaHeightPx < portraitRelaxed.keyAreaHeightPx)
+        assertTrue(portraitCompact.totalHeightPx < portraitStandard.totalHeightPx)
+        assertTrue(portraitStandard.totalHeightPx < portraitRelaxed.totalHeightPx)
+
+        val landscapeEnv = KeyboardEnvironment.synthetic(
+            windowWidthPx = 2800,
+            density = 3.5f,
+            displayWidthPx = 2800,
+            displayHeightPx = 1272,
+            landscape = true,
+        )
+        val landscapeCompact = KeyboardMetrics.compute(
+            landscapeEnv.copy(settings = KeyboardSettings(rowSpacing = KeyboardRowSpacing.COMPACT)),
+            suggestionBarVisible = true,
+        )
+        val landscapeStandard = KeyboardMetrics.compute(
+            landscapeEnv,
+            suggestionBarVisible = true,
+        )
+        val landscapeRelaxed = KeyboardMetrics.compute(
+            landscapeEnv.copy(settings = KeyboardSettings(rowSpacing = KeyboardRowSpacing.RELAXED)),
+            suggestionBarVisible = true,
+        )
+        assertEquals(landscapeStandard.keyHeightPx, landscapeCompact.keyHeightPx, 0.01f)
+        assertEquals(landscapeStandard.keyHeightPx, landscapeRelaxed.keyHeightPx, 0.01f)
+        assertTrue(landscapeCompact.rowPitchPx < landscapeStandard.rowPitchPx)
+        assertTrue(landscapeStandard.rowPitchPx < landscapeRelaxed.rowPitchPx)
+        assertTrue(landscapeCompact.keyAreaHeightPx < landscapeStandard.keyAreaHeightPx)
+        assertTrue(landscapeStandard.keyAreaHeightPx < landscapeRelaxed.keyAreaHeightPx)
+
+        assertEquals(
+            KeyboardRowSpacing.RELAXED,
+            com.copydeep.deepkey.ime.KeyboardSettingsStore.parseRowSpacing("RELAXED"),
+        )
+        assertEquals(
+            KeyboardRowSpacing.STANDARD,
+            com.copydeep.deepkey.ime.KeyboardSettingsStore.parseRowSpacing("unknown"),
+        )
+        assertEquals(
+            ClipboardButtonLayout.CLEAR_LEFT_RETURN_RIGHT,
+            com.copydeep.deepkey.ime.KeyboardSettingsStore.parseClipboardButtonLayout(null),
+        )
+        assertEquals(
+            ClipboardButtonLayout.RETURN_LEFT_CLEAR_RIGHT,
+            com.copydeep.deepkey.ime.KeyboardSettingsStore.parseClipboardButtonLayout(
+                "RETURN_LEFT_CLEAR_RIGHT",
+            ),
+        )
+        assertEquals(
+            true,
+            KeyboardSettings(
+                clipboardButtonLayout = ClipboardButtonLayout.RETURN_LEFT_CLEAR_RIGHT,
+            ).hasCustomizedFeatures(),
+        )
     }
 
     @Test

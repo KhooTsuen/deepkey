@@ -292,6 +292,35 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Section: Clipboard -->
+            <TextView
+                style="@style/IosSectionHeader"
+                android:text="@string/settings_section_clipboard" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_ios_card"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/setting_clipboard_buttons_row"
+                    style="@style/IosNavRow"
+                    android:background="@drawable/bg_ios_card_single_ripple">
+
+                    <TextView
+                        style="@style/IosNavRowTitle"
+                        android:text="@string/setting_clipboard_buttons_title" />
+
+                    <TextView
+                        android:id="@+id/setting_clipboard_buttons_value"
+                        style="@style/IosNavRowValue" />
+
+                    <TextView
+                        style="@style/IosNavChevron" />
+                </LinearLayout>
+            </LinearLayout>
+
             <!-- Section 3: Bottom spacing -->
             <TextView
                 style="@style/IosSectionHeader"
@@ -302,6 +331,25 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_ios_card"
                 android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/setting_row_spacing_row"
+                    style="@style/IosNavRow"
+                    android:background="@drawable/bg_ios_card_top_ripple">
+
+                    <TextView
+                        style="@style/IosNavRowTitle"
+                        android:text="@string/setting_row_spacing_title" />
+
+                    <TextView
+                        android:id="@+id/setting_row_spacing_value"
+                        style="@style/IosNavRowValue" />
+
+                    <TextView
+                        style="@style/IosNavChevron" />
+                </LinearLayout>
+
+                <View style="@style/IosDivider" />
 
                 <LinearLayout style="@style/IosSliderBlock">
 

@@ -14,6 +14,7 @@ import com.copydeep.deepkey.keyboard.KeyboardMetrics
 import com.copydeep.deepkey.keyboard.core.EmojiPageMetrics
 import com.copydeep.deepkey.keyboard.core.FullPageBottomBar
 import com.copydeep.deepkey.keyboard.style.ClipboardPageSpec
+import com.copydeep.deepkey.keyboard.style.ClipboardButtonLayout
 import com.copydeep.deepkey.keyboard.theme.KeyCapMetrics
 import com.copydeep.deepkey.keyboard.theme.KeyIcons
 import com.copydeep.deepkey.keyboard.theme.KeyboardPaints
@@ -45,6 +46,8 @@ class ClipboardRenderState(
     var chinese: Boolean = false,
     var favoritesLabel: String = "",
     var recentLabel: String = "",
+    var clipboardButtonLayout: ClipboardButtonLayout =
+        ClipboardButtonLayout.CLEAR_LEFT_RETURN_RIGHT,
 )
 
 /**
@@ -188,11 +191,16 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
         }
 
         val clearEnabled = layout.hasItems(activeTab)
+        val swapped = state.clipboardButtonLayout ==
+            ClipboardButtonLayout.CLEAR_LEFT_RETURN_RIGHT
+        val clearCenterX = if (swapped) metrics.returnCenterXPx else metrics.rightControlCenterXPx
+        val returnCenterX = if (swapped) metrics.rightControlCenterXPx else metrics.returnCenterXPx
+        val returnIcon = if (swapped) "chevron.right" else "chevron.left"
         drawSymbol(
             canvas = canvas,
             context = context,
             name = "trash",
-            centerX = metrics.returnCenterXPx,
+            centerX = clearCenterX,
             centerY = metrics.controlCenterYPx,
             maxWidthPx = metrics.trashIconWidthPx,
             maxHeightPx = metrics.trashIconHeightPx,
@@ -207,8 +215,8 @@ class ClipboardPagePainter(private val paints: KeyboardPaints) {
         drawSymbol(
             canvas = canvas,
             context = context,
-            name = "chevron.right",
-            centerX = metrics.rightControlCenterXPx,
+            name = returnIcon,
+            centerX = returnCenterX,
             centerY = metrics.controlCenterYPx,
             maxWidthPx = metrics.returnIconWidthPx,
             maxHeightPx = metrics.returnIconHeightPx,

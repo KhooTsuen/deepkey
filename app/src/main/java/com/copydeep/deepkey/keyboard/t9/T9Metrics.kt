@@ -131,7 +131,7 @@ data class T9Metrics(
     }
 
     companion object {
-        // Portrait reference: iPhone 16 Pro Max (440 × 956 pt @3x, total 1134px = 378.0pt).
+        // Portrait reference: iPhone 16 Pro Max (440 × 956 pt @3x; bar 44 + pinyin 32 + grid 217 + bottom 44 = 337pt).
         const val REFERENCE_WIDTH_PT = KeyboardReference.WIDTH_PT
         const val PINYIN_BAR_HEIGHT_PT = 32f
         const val PINYIN_BAR_DIVIDER_PT = 0.33f

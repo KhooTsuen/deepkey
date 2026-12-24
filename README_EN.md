@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.18.8-007AFF" alt="v1.18.8">
+  <img src="https://img.shields.io/badge/version-v1.19.0-007AFF" alt="v1.19.0">
   <img src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white" alt="Android 9+">
   <img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0">
   <img src="https://img.shields.io/badge/offline-100%25-success" alt="100% Offline">
@@ -23,7 +23,7 @@ A minimalist, 100% offline native Android Input Method Editor (IME) modeled on t
 
 | Item | Details |
 |---|---|
-| **Version** | `v1.18.8` — see [docs/ios-keyboard-parity.md](docs/ios-keyboard-parity.md) for the iOS parity map |
+| **Version** | `v1.19.0` — see [docs/ios-keyboard-parity.md](docs/ios-keyboard-parity.md) for the iOS parity map |
 | **Package** | `com.copydeep.deepkey` |
 | **Android Support** | Android 9+ (`minSdk 28` / `targetSdk 36`) |
 | **ABI** | `arm64-v8a` (64-bit slab phones) |
@@ -50,7 +50,7 @@ A minimalist, 100% offline native Android Input Method Editor (IME) modeled on t
 
 ### Bilingual English & Chinese Input
 - **English QWERTY**: letters / numbers / symbols planes with offline QuickType predictions, local learning, raw-token cell, apostrophe-free contraction suggestions (`dont → don't`, `im → I'm`), fallback 1-edit spelling suggestions, smart auto-capitalization, and undoable iOS-style Auto-Correction (can be disabled in Settings).
-- **Chinese Full Pinyin (QWERTY)**: powered by `librime 1.18.2` and precompiled `rime-ice` (ready out of the box with no on-device compile); supports bidirectional `zh/z`, `ch/c`, `sh/s` and `en/eng`, `in/ing` fuzzy pinyin, touch-aware 26-key pinyin correction (transposition, adjacent-key, and double-tap typos — both toggleable independently in settings), expandable candidate grid, prefix commits, and offline next-word prediction. 1.18.2 adds a complete Chinese next-word table, complete mixed-prediction tables, and word-level pinyin correction (e.g. `woziang` / `eoziang` → `woxiang` → 我想), with 1–2 edit candidates, Top-N ranking, and tap-hint weighting. 1.18.3 tightens QWERTY row spacing in portrait and landscape while keeping key height unchanged. 1.18.4 aligns the T9 candidate strip height, bottom gap, and bottom-left/right buttons with the 26-key layout. 1.18.5 adds a Chinese Keyboard Style selector (26-Key / 9-Key) to Keyboard Settings. 1.18.6 swaps the clipboard page clear and return buttons to prevent accidental clearing when opening the clipboard. 1.18.7 fixes clipboard preview text remaining black on first entry in dark mode. 1.18.8 clarifies the two entries: Keyboard Languages & Layout on the start page controls Chinese on/off and the initial layout, while Chinese Keyboard Style in Keyboard Settings switches 26-Key / 9-Key quickly.
+- **Chinese Full Pinyin (QWERTY)**: powered by `librime 1.18.2` and precompiled `rime-ice` (ready out of the box with no on-device compile); supports bidirectional `zh/z`, `ch/c`, `sh/s` and `en/eng`, `in/ing` fuzzy pinyin, touch-aware 26-key pinyin correction (transposition, adjacent-key, and double-tap typos — both toggleable independently in settings), expandable candidate grid, prefix commits, and offline next-word prediction. 1.18.2 adds a complete Chinese next-word table, complete mixed-prediction tables, and word-level pinyin correction (e.g. `woziang` / `eoziang` → `woxiang` → 我想), with 1–2 edit candidates, Top-N ranking, and tap-hint weighting. 1.18.3 tightens QWERTY row spacing in portrait and landscape while keeping key height unchanged. 1.18.4 aligns the T9 candidate strip height, bottom gap, and bottom-left/right buttons with the 26-key layout. 1.18.5 adds a Chinese Keyboard Style selector (26-Key / 9-Key) to Keyboard Settings. 1.18.6 swaps the clipboard page clear and return buttons to prevent accidental clearing when opening the clipboard. 1.18.7 fixes clipboard preview text remaining black on first entry in dark mode. 1.18.8 clarifies the two entries: Keyboard Languages & Layout on the start page controls Chinese on/off and the initial layout, while Chinese Keyboard Style in Keyboard Settings switches 26-Key / 9-Key quickly. 1.19.0 adds Keyboard Layout → Row Spacing (Compact / Standard / Relaxed for 26-key QWERTY) and Clipboard → Bottom Buttons (Clear left / Return right or Classic order).
 - **Chinese 9-Key (T9)**: enabled or disabled alongside English in **Keyboard Languages & Layout**, and switchable between 26-Key and 9-Key in Keyboard Settings; supports portrait and split-pane landscape layouts, cascading pinyin locking and syllable cycling, 4-way flicks and cross long-press popups, punctuation tap cycling, and a numeric More page.
 - **Field-aware adaptation**: adapts keyboard layout, capitalization, predictions, and Return actions cleanly across password, email, URL, numeric/phone, multiline, and terminal fields.
 
@@ -58,17 +58,17 @@ A minimalist, 100% offline native Android Input Method Editor (IME) modeled on t
 - **Spacebar trackpad**: long-press Space on both QWERTY and T9 to glide the cursor smoothly by grapheme cluster without losing editor focus at text boundaries.
 - **Full gesture suite**: tap Globe to switch languages or long-press for Clipboard / Emoji / Hide; Shift tap/Caps/chord/slide, temporary page slides and 2-finger chords, accelerating grapheme-safe Backspace, and seamless rotation state continuity.
 - **Emoji, Kaomoji & Local Clipboard**: full-page Unicode 17.0 emoji picker (filtered by system glyph support) and kaomoji strip; two-tab Favorites / Recent clipboard with two-line previews, relative time and character counts, long-press hold-and-slide menus, full-text reader, inline delete confirmation, bottom controls aligned with the keyboard accessory buttons, and a floating quick-paste capsule above the keyboard (automatically hidden in password fields).
-- **Dedicated Settings**: independent EN/ZH app UI language, keyboard language/layout controls, Chinese keyboard style selector, sound/haptic/quick-paste/fuzzy-pinyin/pinyin-correction/auto-correction/smart-punctuation/period-shortcut/slide-to-type/text-replacement toggles and one-handed placement, live portrait/landscape bottom-margin and font-size sliders, and offline open-source licenses.
+- **Dedicated Settings**: independent EN/ZH app UI language, keyboard language/layout controls, Chinese keyboard style selector, row-spacing presets, clipboard bottom-button order, sound/haptic/quick-paste/fuzzy-pinyin/pinyin-correction/auto-correction/smart-punctuation/period-shortcut/slide-to-type/text-replacement toggles and one-handed placement, live portrait/landscape bottom-margin and font-size sliders, and offline open-source licenses.
 
 ---
 
 ## Installation & Setup
 
-1. Download the latest APK (`deepkey-v1.18.8-arm64-v8a-debug.apk`) from [Releases](https://github.com/KhooTsuen/deepkey/releases).
+1. Download the latest APK (`deepkey-v1.19.0-arm64-v8a-debug.apk`) from [Releases](https://github.com/KhooTsuen/deepkey/releases).
 2. Open **DeepKey**, tap **Enable Keyboard** in Android Settings, and select DeepKey in the input method picker.
 3. Optional `adb` install (`--no-streaming` is required on some OEM ROMs such as ColorOS):
    ```bash
-   adb install --no-streaming -r deepkey-v1.18.8-arm64-v8a-debug.apk
+   adb install --no-streaming -r deepkey-v1.19.0-arm64-v8a-debug.apk
    adb shell ime enable com.copydeep.deepkey/.ime.DeepKeyService
    adb shell ime set com.copydeep.deepkey/.ime.DeepKeyService
    ```

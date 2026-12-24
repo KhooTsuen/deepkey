@@ -3,8 +3,10 @@ package com.copydeep.deepkey.ime
 import android.content.Context
 import android.content.SharedPreferences
 import com.copydeep.deepkey.keyboard.style.ChineseLayout
+import com.copydeep.deepkey.keyboard.style.ClipboardButtonLayout
 import com.copydeep.deepkey.keyboard.style.FeedbackSettings
 import com.copydeep.deepkey.keyboard.style.KeyboardSettings
+import com.copydeep.deepkey.keyboard.style.KeyboardRowSpacing
 import com.copydeep.deepkey.keyboard.style.MixedLanguage
 import com.copydeep.deepkey.keyboard.style.OneHandedMode
 
@@ -21,6 +23,12 @@ class KeyboardSettingsStore(context: Context) {
         chineseLayout = loadChineseLayout(),
         portraitBottomAreaPt = loadOptionalFloat(KEY_PORTRAIT_BOTTOM_PT),
         landscapeBottomAreaPt = loadOptionalFloat(KEY_LANDSCAPE_BOTTOM_PT),
+        rowSpacing = parseRowSpacing(
+            runCatching { preferences.getString(KEY_ROW_SPACING, null) }.getOrNull(),
+        ),
+        clipboardButtonLayout = parseClipboardButtonLayout(
+            runCatching { preferences.getString(KEY_CLIPBOARD_BUTTON_LAYOUT, null) }.getOrNull(),
+        ),
         keyFontScale = loadOptionalFloat(KEY_FONT_SCALE),
         englishCandidateFontScale = loadOptionalFloat(KEY_ENGLISH_CANDIDATE_FONT_SCALE),
         chineseCandidateFontScale = loadOptionalFloat(KEY_CHINESE_CANDIDATE_FONT_SCALE),
@@ -136,6 +144,14 @@ class KeyboardSettingsStore(context: Context) {
     }
 
     fun resetLandscapeBottomAreaPt() = removeKey(KEY_LANDSCAPE_BOTTOM_PT)
+
+    fun saveRowSpacing(spacing: KeyboardRowSpacing) {
+        preferences.edit().putString(KEY_ROW_SPACING, spacing.name).apply()
+    }
+
+    fun saveClipboardButtonLayout(layout: ClipboardButtonLayout) {
+        preferences.edit().putString(KEY_CLIPBOARD_BUTTON_LAYOUT, layout.name).apply()
+    }
 
     fun saveKeyFontScale(scale: Float) {
         if (!scale.isFinite()) return
@@ -308,6 +324,8 @@ class KeyboardSettingsStore(context: Context) {
         const val VALUE_CHINESE_NONE = "NONE"
         const val KEY_PORTRAIT_BOTTOM_PT = "portrait_bottom_area_pt"
         const val KEY_LANDSCAPE_BOTTOM_PT = "landscape_bottom_area_pt"
+        const val KEY_ROW_SPACING = "row_spacing"
+        const val KEY_CLIPBOARD_BUTTON_LAYOUT = "clipboard_button_layout"
         private const val LEGACY_KEY_PORTRAIT_BOTTOM_DP = "portrait_bottom_area_dp"
         const val KEY_FONT_SCALE = "key_font_scale"
         const val KEY_ENGLISH_CANDIDATE_FONT_SCALE = "english_candidate_font_scale"
@@ -347,6 +365,14 @@ class KeyboardSettingsStore(context: Context) {
             else -> ChineseLayout.QWERTY
         }
 
+        internal fun parseRowSpacing(stored: String?): KeyboardRowSpacing =
+            KeyboardRowSpacing.entries.firstOrNull { it.name == stored }
+                ?: KeyboardRowSpacing.STANDARD
+
+        internal fun parseClipboardButtonLayout(stored: String?): ClipboardButtonLayout =
+            ClipboardButtonLayout.entries.firstOrNull { it.name == stored }
+                ?: ClipboardButtonLayout.CLEAR_LEFT_RETURN_RIGHT
+
         private val LEGACY_KEYS = setOf(
             LEGACY_KEY_PORTRAIT_BOTTOM_DP,
             "portrait_trackpad_step_dp",
@@ -361,6 +387,7 @@ class KeyboardSettingsStore(context: Context) {
         private val APPEARANCE_KEYS = setOf(
             KEY_PORTRAIT_BOTTOM_PT,
             KEY_LANDSCAPE_BOTTOM_PT,
+            KEY_ROW_SPACING,
             KEY_FONT_SCALE,
             KEY_ENGLISH_CANDIDATE_FONT_SCALE,
             KEY_CHINESE_CANDIDATE_FONT_SCALE,
@@ -390,6 +417,7 @@ class KeyboardSettingsStore(context: Context) {
             KEY_PINYIN_ENGLISH_SECONDARY_ENABLED,
             KEY_ONE_HANDED_MODE,
             KEY_MIXED_PREDICTION_LANGUAGES,
+            KEY_CLIPBOARD_BUTTON_LAYOUT,
         )
 
         /** User data (not reset with preferences) that still refreshes the running IME. */

@@ -52,6 +52,32 @@ enum class OneHandedMode {
 }
 
 /**
+ * Vertical gap between the 26-key QWERTY rows. Portrait values are expressed
+ * in reference pt and landscape values in reference dp; the T9 grid keeps its
+ * own spacing. [STANDARD] is the measured default.
+ */
+enum class KeyboardRowSpacing(
+    val portraitGapPt: Float,
+    val landscapeGapDp: Float,
+) {
+    COMPACT(5f, 3.5f),
+    STANDARD(7f, 4.5f),
+    RELAXED(9f, 5.5f);
+
+    companion object {
+        val Default = STANDARD
+    }
+}
+
+/** Bottom-bar order on the clipboard main page. */
+enum class ClipboardButtonLayout {
+    /** Default: clear/delete on the left, return-to-keyboard on the right. */
+    CLEAR_LEFT_RETURN_RIGHT,
+    /** Legacy order: return-to-keyboard on the left, clear/delete on the right. */
+    RETURN_LEFT_CLEAR_RIGHT,
+}
+
+/**
  * User-adjustable keyboard preferences. Null appearance fields use the built-in
  * default (or automatic policy for bottom blank areas) so "reset to default"
  * and future default tuning stay exact.
@@ -69,6 +95,10 @@ data class KeyboardSettings(
     val portraitBottomAreaPt: Float? = null,
     /** Landscape bottom blank area in reference pt (0..44); null = automatic. */
     val landscapeBottomAreaPt: Float? = null,
+    /** Vertical gap between the 26-key QWERTY rows (portrait/landscape paired). */
+    val rowSpacing: KeyboardRowSpacing = KeyboardRowSpacing.STANDARD,
+    /** Bottom-bar button order on the clipboard main page. */
+    val clipboardButtonLayout: ClipboardButtonLayout = ClipboardButtonLayout.CLEAR_LEFT_RETURN_RIGHT,
     /** Key cap, callout, accent and function-key text scale (0.80..1.20); null = 1.0. */
     val keyFontScale: Float? = null,
     /** English QuickType candidate strip text scale (0.80..1.20); null = 1.0. */
@@ -173,6 +203,7 @@ data class KeyboardSettings(
     fun hasSameAppearance(other: KeyboardSettings): Boolean =
         portraitBottomAreaPt == other.portraitBottomAreaPt &&
             landscapeBottomAreaPt == other.landscapeBottomAreaPt &&
+            rowSpacing == other.rowSpacing &&
             keyFontScale == other.keyFontScale &&
             englishCandidateFontScale == other.englishCandidateFontScale &&
             chineseCandidateFontScale == other.chineseCandidateFontScale
@@ -201,6 +232,7 @@ data class KeyboardSettings(
             deleteSlideToTypeByWordEnabled != DEFAULT_DELETE_SLIDE_TO_TYPE_BY_WORD_ENABLED ||
             pinyinEnglishSecondaryEnabled != DEFAULT_PINYIN_ENGLISH_SECONDARY_ENABLED ||
             oneHandedMode != OneHandedMode.OFF ||
+            clipboardButtonLayout != ClipboardButtonLayout.CLEAR_LEFT_RETURN_RIGHT ||
             mixedPredictionLanguages.isNotEmpty()
 
     /** True when any feedback or feature toggle differs from its default. */
@@ -229,7 +261,9 @@ data class KeyboardSettings(
         val zhFontCustom = chineseCandidateFontScale?.let {
             fontScaleToPercent(it) != DEFAULT_FONT_PERCENT
         } == true
-        return portraitCustom || landscapeCustom || keyFontCustom || enFontCustom || zhFontCustom
+        val rowSpacingCustom = rowSpacing != KeyboardRowSpacing.STANDARD
+        return portraitCustom || landscapeCustom || rowSpacingCustom ||
+            keyFontCustom || enFontCustom || zhFontCustom
     }
 
     fun sanitized(): KeyboardSettings = copy(

@@ -142,6 +142,7 @@ object PortraitStyle : KeyboardStyle {
         // Display Size changes and strictly honors the 38% display-height cap.
         val maxKeyHeightPx = AdaptivePolicy.maxPortraitKeyHeightPx(
             environment.displayHeightPx.toFloat(),
+            environment.settings.rowSpacing.portraitGapPt,
         )
         return max(1f, min(widthBasedKeyHeightPx, maxKeyHeightPx))
     }
@@ -167,7 +168,10 @@ object PortraitStyle : KeyboardStyle {
         } else {
             topPadding
         }
-        val keyArea = KeyboardReference.KEY_AREA_HEIGHT_PT * scaleY
+        val keyArea = (
+            3f * (KeyboardReference.KEY_HEIGHT_PT + environment.settings.rowSpacing.portraitGapPt) +
+                KeyboardReference.KEY_HEIGHT_PT
+            ) * scaleY
         val autoBottom = autoBottomAreaPt(environment.isButtonNavigation) * scaleY
         val bottom = AdaptivePolicy.resolveBottomAreaPx(
             overridePt = environment.portraitBottomAreaPt,
@@ -175,7 +179,9 @@ object PortraitStyle : KeyboardStyle {
             visualPtPx = scaleY,
             maxPt = AdaptivePolicy.MAX_PORTRAIT_BOTTOM_AREA_PT,
         )
-        val rowPitch = KeyboardReference.ROW_PITCH_PT * scaleY
+        val rowPitch = (
+            KeyboardReference.KEY_HEIGHT_PT + environment.settings.rowSpacing.portraitGapPt
+            ) * scaleY
         return VerticalMetrics(
             keyHeightPx = keyHeightPx,
             scaleY = scaleY,

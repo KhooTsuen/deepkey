@@ -13,7 +13,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.copydeep.deepkey.ime.KeyboardSettingsStore
 import com.copydeep.deepkey.keyboard.style.ChineseLayout
+import com.copydeep.deepkey.keyboard.style.ClipboardButtonLayout
 import com.copydeep.deepkey.keyboard.style.KeyboardEnvironment
+import com.copydeep.deepkey.keyboard.style.KeyboardRowSpacing
 import com.copydeep.deepkey.keyboard.style.KeyboardSettings
 import com.copydeep.deepkey.keyboard.style.LandscapeStyle
 import com.copydeep.deepkey.keyboard.style.MixedLanguage
@@ -375,6 +377,54 @@ class KeyboardSettingsActivity : AppLocaleActivity() {
                 },
             )
         }
+
+        val clipboardButtonsRow = findViewById<View>(R.id.setting_clipboard_buttons_row)
+        val clipboardButtonsValue = findViewById<TextView>(R.id.setting_clipboard_buttons_value)
+        val clipboardButtonsLabel = { layout: ClipboardButtonLayout ->
+            getString(
+                when (layout) {
+                    ClipboardButtonLayout.CLEAR_LEFT_RETURN_RIGHT ->
+                        R.string.setting_clipboard_buttons_value_swapped
+                    ClipboardButtonLayout.RETURN_LEFT_CLEAR_RIGHT ->
+                        R.string.setting_clipboard_buttons_value_classic
+                },
+            )
+        }
+        settingsSyncs += { clipboardButtonsValue.text = clipboardButtonsLabel(it.clipboardButtonLayout) }
+        clipboardButtonsRow.setOnClickListener {
+            val choices = listOf(
+                Triple(
+                    R.string.setting_clipboard_buttons_swapped_title,
+                    R.string.setting_clipboard_buttons_swapped_sub,
+                    ClipboardButtonLayout.CLEAR_LEFT_RETURN_RIGHT,
+                ),
+                Triple(
+                    R.string.setting_clipboard_buttons_classic_title,
+                    R.string.setting_clipboard_buttons_classic_sub,
+                    ClipboardButtonLayout.RETURN_LEFT_CLEAR_RIGHT,
+                ),
+            )
+            IosOptionSheetDialog.show(
+                activity = this,
+                titleRes = R.string.setting_clipboard_buttons_title,
+                subtitleRes = R.string.setting_clipboard_buttons_dialog_sub,
+                mode = IosOptionSheetDialog.SelectionMode.SINGLE,
+                options = choices.map { (titleRes, subtitleRes, layout) ->
+                    IosOptionSheetDialog.OptionSpec(
+                        titleRes = titleRes,
+                        subtitleRes = subtitleRes,
+                        isChecked = { settingsStore.load().clipboardButtonLayout == layout },
+                        onClick = { _, sync ->
+                            settingsStore.saveClipboardButtonLayout(layout)
+                            val updated = settingsStore.load()
+                            syncSettingsUi()
+                            refreshResetAllState(updated)
+                            sync()
+                        },
+                    )
+                },
+            )
+        }
     }
 
     private fun bindToggleRow(
@@ -430,6 +480,58 @@ class KeyboardSettingsActivity : AppLocaleActivity() {
     }
 
     private fun bindAllSettingsSliders() {
+        val rowSpacingRow = findViewById<View>(R.id.setting_row_spacing_row)
+        val rowSpacingValue = findViewById<TextView>(R.id.setting_row_spacing_value)
+        val rowSpacingLabel = { spacing: KeyboardRowSpacing ->
+            getString(
+                when (spacing) {
+                    KeyboardRowSpacing.COMPACT -> R.string.setting_row_spacing_value_compact
+                    KeyboardRowSpacing.STANDARD -> R.string.setting_row_spacing_value_standard
+                    KeyboardRowSpacing.RELAXED -> R.string.setting_row_spacing_value_relaxed
+                },
+            )
+        }
+        settingsSyncs += { rowSpacingValue.text = rowSpacingLabel(it.rowSpacing) }
+        rowSpacingRow.setOnClickListener {
+            val choices = listOf(
+                Triple(
+                    R.string.setting_row_spacing_compact_title,
+                    R.string.setting_row_spacing_compact_sub,
+                    KeyboardRowSpacing.COMPACT,
+                ),
+                Triple(
+                    R.string.setting_row_spacing_standard_title,
+                    R.string.setting_row_spacing_standard_sub,
+                    KeyboardRowSpacing.STANDARD,
+                ),
+                Triple(
+                    R.string.setting_row_spacing_relaxed_title,
+                    R.string.setting_row_spacing_relaxed_sub,
+                    KeyboardRowSpacing.RELAXED,
+                ),
+            )
+            IosOptionSheetDialog.show(
+                activity = this,
+                titleRes = R.string.setting_row_spacing_title,
+                subtitleRes = R.string.setting_row_spacing_dialog_sub,
+                mode = IosOptionSheetDialog.SelectionMode.SINGLE,
+                options = choices.map { (titleRes, subtitleRes, spacing) ->
+                    IosOptionSheetDialog.OptionSpec(
+                        titleRes = titleRes,
+                        subtitleRes = subtitleRes,
+                        isChecked = { settingsStore.load().rowSpacing == spacing },
+                        onClick = { _, sync ->
+                            settingsStore.saveRowSpacing(spacing)
+                            val updated = settingsStore.load()
+                            syncSettingsUi()
+                            refreshResetAllState(updated)
+                            sync()
+                        },
+                    )
+                },
+            )
+        }
+
         bindBottomSpacingSlider(
             titleRes = R.string.bottom_spacing_title,
             valueId = R.id.bottom_spacing_value,

@@ -158,7 +158,10 @@ object LandscapeStyle : KeyboardStyle {
         val keyHeightRefDp =
             KeyboardReference.LANDSCAPE_KEY_HEIGHT_DP * KeyboardReference.LANDSCAPE_KEY_SCALE
         val rowPitchRefDp =
-            KeyboardReference.LANDSCAPE_ROW_PITCH_DP * KeyboardReference.LANDSCAPE_KEY_SCALE
+            (
+                KeyboardReference.LANDSCAPE_KEY_HEIGHT_DP +
+                    environment.settings.rowSpacing.landscapeGapDp
+                ) * KeyboardReference.LANDSCAPE_KEY_SCALE
         val rawBarOnHeightPx = (
             KeyboardReference.LANDSCAPE_SUGGESTION_BAR_HEIGHT_DP +
                 3f * rowPitchRefDp +
